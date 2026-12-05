@@ -9,7 +9,7 @@ export const auth = betterAuth({
     provider: "sqlite",
     schema: { user, session, account, verification },
   }),
-  trustedOrigins: ["http://localhost:5173"],
+  trustedOrigins: ["http://localhost:5173", "http://192.168.1.27:5173"],
   emailAndPassword: {
     enabled: true,
     requireEmailVerification: true,
