@@ -1,11 +1,14 @@
 <script setup lang="ts">
-import { ref } from "vue";
+import { onMounted, ref } from "vue";
 import { useMutation } from "@pinia/colada";
 import { authClient } from "@/auth-client";
 import router, { ROUTES } from "@/router";
 
 const username = ref("");
 const password = ref("");
+const isIntroPlayed = ref(false);
+
+onMounted(() => setTimeout(() => (isIntroPlayed.value = true), 500));
 
 const {
   mutate: signIn,
@@ -35,25 +38,30 @@ function submitAuthForm() {
 </script>
 
 <template>
-  <form @submit.prevent="submitAuthForm">
-    <label>
-      Username
-      <input v-model="username" autocomplete="name" name="name" required />
-    </label>
-    <label>
-      Password
-      <input
-        v-model="password"
-        :autocomplete="'current-password'"
-        name="password"
-        required
-        type="password"
-      />
-    </label>
-    <button :disabled="isLoading" type="submit">
-      {{ isLoading ? "Signing in..." : "Sign in" }}
-    </button>
-  </form>
+  <Transition mode="out-in">
+    <div v-if="!isIntroPlayed" class="intro">
+      <p>Atlast</p>
+    </div>
+    <form v-else @submit.prevent="submitAuthForm">
+      <label>
+        <span>Username</span>
+        <input v-model="username" autocomplete="name" name="name" required />
+      </label>
+      <label>
+        <span>Password</span>
+        <input
+          v-model="password"
+          :autocomplete="'current-password'"
+          name="password"
+          required
+          type="password"
+        />
+      </label>
+      <button :disabled="isLoading" type="submit">
+        {{ isLoading ? "Signing in..." : "Sign in" }}
+      </button>
+    </form>
+  </Transition>
   <p v-if="error" role="alert">{{ error.message }}</p>
 </template>
 

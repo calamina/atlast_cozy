@@ -1,14 +1,11 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { RouterView } from "vue-router";
+</script>
 
 <template>
-  <nav>
-    <RouterLink to="/">Go to Home</RouterLink>
-    <RouterLink to="/auth">Go to Auth</RouterLink>
-  </nav>
   <main>
     <RouterView />
   </main>
-  <main></main>
 </template>
 
 <style scoped>
