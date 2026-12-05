@@ -61,6 +61,41 @@ function submitAuthForm() {
 form {
   display: flex;
   flex-flow: column;
-  gap: 1rem;
+  gap: var(--space-4);
+}
+
+label {
+  display: flex;
+  flex-flow: column;
+  gap: var(--space-1);
+}
+
+input {
+  padding: var(--space-2);
+  border-radius: var(--space-1);
+  border: var(--border);
+  box-shadow: none;
+}
+
+button {
+  padding: var(--space-2);
+  border-radius: var(--space-1);
+  border: var(--border);
+  background-color: #00000011;
+  cursor: pointer;
+
+  &[type="submit"] {
+    margin-top: var(--space-3);
+  }
+}
+
+.v-enter-active,
+.v-leave-active {
+  transition: opacity 0.5s ease;
+}
+
+.v-enter-from,
+.v-leave-to {
+  opacity: 0;
 }
 </style>

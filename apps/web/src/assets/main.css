@@ -1,6 +1,16 @@
-@import url(./reset.css);
+@import url(./reset.css) layer(reset);
+@import url(./tokens.css) layer(tokens);
 
-#app {
-  height: 100svh;
-  width: 100vw;
+@layer reset, tokens, base;
+
+@layer base {
+  #app {
+    height: 100svh;
+    width: 100vw;
+  }
+
+  * {
+    font-family: monospace;
+    font-size: 16px;
+  }
 }
