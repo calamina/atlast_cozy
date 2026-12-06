@@ -76,20 +76,26 @@ label {
   display: flex;
   flex-flow: column;
   gap: var(--space-1);
+
+  span {
+    font-size: var(--font-small);
+    /* color: var(--color-muted); */
+  }
 }
 
 input {
-  padding: var(--space-2);
-  border-radius: var(--space-1);
+  padding: var(--padding-input);
+  border-radius: var(--border-radius);
   border: var(--border);
   box-shadow: none;
+  background-color: var(--color-white);
 }
 
 button {
-  padding: var(--space-2);
-  border-radius: var(--space-1);
+  padding: var(--padding-button);
+  border-radius: var(--border-radius);
   border: var(--border);
-  background-color: #00000011;
+  background-color: var(--background-color-darker);
   cursor: pointer;
 
   &[type="submit"] {
