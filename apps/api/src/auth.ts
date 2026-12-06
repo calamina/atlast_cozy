@@ -13,6 +13,12 @@ export const auth = betterAuth({
   emailAndPassword: {
     enabled: true,
     requireEmailVerification: true,
+    sendResetPassword: async ({ user, url, token }) => {
+      console.info(`Verification link for ${user.email}: ${url}`);
+      console.info(`Token: ${token}`);
+    },
+    onPasswordReset: async ({ user }) =>
+      console.log(`Password for user ${user.email} has been reset.`),
   },
   plugins: [username()],
   emailVerification: {

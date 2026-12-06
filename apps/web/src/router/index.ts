@@ -14,18 +14,50 @@ export const ROUTES = {
   },
 } as const;
 
+const ACCESS = {
+  GUEST: "guest",
+  AUTHENTICATED: "authenticated",
+} as const;
+
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
-    { name: ROUTES.HOME.name, path: ROUTES.HOME.path, component: HomeView },
-    { name: ROUTES.AUTH.name, path: ROUTES.AUTH.path, component: AuthView },
+    {
+      name: ROUTES.HOME.name,
+      path: ROUTES.HOME.path,
+      component: HomeView,
+      meta: { access: ACCESS.AUTHENTICATED },
+    },
+    {
+      name: ROUTES.AUTH.name,
+      path: ROUTES.AUTH.path,
+      component: AuthView,
+      meta: { access: ACCESS.GUEST },
+    },
   ],
 });
 
 router.beforeEach(async (to) => {
-  const { data: session } = await authClient.getSession();
-  if (!session && to.name !== ROUTES.AUTH.name) {
-    return { name: ROUTES.AUTH.name };
+  const isGuestRoute = to.meta.access === ACCESS.GUEST;
+
+  try {
+    const { data: session, error } = await authClient.getSession();
+
+    if (error) {
+      return isGuestRoute
+        ? true
+        : { name: ROUTES.AUTH.name, query: { reason: "session-check-failed" } };
+    }
+
+    if (session) {
+      return isGuestRoute ? { name: ROUTES.HOME.name } : true;
+    }
+
+    return isGuestRoute ? true : { name: ROUTES.AUTH.name };
+  } catch {
+    return isGuestRoute
+      ? true
+      : { name: ROUTES.AUTH.name, query: { reason: "server-unavailable" } };
   }
 });
 
