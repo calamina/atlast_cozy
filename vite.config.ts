@@ -14,6 +14,14 @@ export default defineConfig({
       "typescript/no-non-null-assertion": "off",
       "vite-plus/prefer-vite-plus-imports": "error",
     },
+    overrides: [
+      {
+        files: ["**/*.vue"],
+        rules: {
+          "no-undef": "off",
+        },
+      },
+    ],
   },
   run: {
     cache: true,
