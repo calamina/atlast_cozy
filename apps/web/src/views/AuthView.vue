@@ -3,6 +3,7 @@ import { onMounted, ref } from "vue";
 import { useMutation } from "@pinia/colada";
 import { authClient } from "@/auth-client";
 import router, { ROUTES } from "@/router";
+// import Flowers from "@/components/Flowers.vue";
 
 const username = ref("");
 const password = ref("");
