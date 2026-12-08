@@ -1,15 +1,13 @@
 <script setup lang="ts">
-import { onMounted, ref } from "vue";
+import { ref } from "vue";
 import { useMutation } from "@pinia/colada";
 import { authClient } from "@/auth-client";
 import router, { ROUTES } from "@/router";
+import FormInput from "@/components/FormInput.vue";
 // import Flowers from "@/components/Flowers.vue";
 
 const username = ref("");
 const password = ref("");
-const isIntroPlayed = ref(false);
-
-onMounted(() => setTimeout(() => (isIntroPlayed.value = true), 500));
 
 const {
   mutate: signIn,
@@ -20,13 +18,19 @@ const {
     const result = await authClient.signIn.username(credentials);
 
     if (result.error) {
-      throw new Error(result.error.message ?? "Sign-in failed.");
+      throw new Error(result.error.message ?? "Sign-in failed.", { cause: result.error.code });
     }
 
     return result.data;
   },
   onSuccess: () => {
     router.replace(ROUTES.HOME.path);
+  },
+  onError: () => {
+    const firstInput = document.querySelector("input");
+    if (firstInput) {
+      firstInput.focus();
+    }
   },
 });
 
@@ -39,78 +43,56 @@ function submitAuthForm() {
 </script>
 
 <template>
-  <Transition mode="out-in">
-    <div v-if="!isIntroPlayed" class="intro">
-      <p>Atlast</p>
-    </div>
-    <form v-else @submit.prevent="submitAuthForm">
-      <label>
-        <span>Username</span>
-        <input v-model="username" autocomplete="name" name="name" required />
-      </label>
-      <label>
-        <span>Password</span>
-        <input
-          v-model="password"
-          :autocomplete="'current-password'"
-          name="password"
-          required
-          type="password"
-        />
-      </label>
-      <button :disabled="isLoading" type="submit">
-        {{ isLoading ? "Signing in..." : "Sign in" }}
-      </button>
-    </form>
-  </Transition>
-  <p v-if="error" role="alert">{{ error.message }}</p>
+  <form @submit.prevent="submitAuthForm">
+    <!-- <Flowers /> -->
+    <h1>Atlast</h1>
+    <FormInput label="Username" v-model="username" />
+    <FormInput label="Password" v-model="password" type="password" />
+    <p class="error" v-if="error" role="alert">
+      {{ error.message }}
+    </p>
+    <button :disabled="isLoading" type="submit">
+      {{ isLoading ? "Signing in..." : "Sign in" }}
+    </button>
+    <!-- <Flowers /> -->
+  </form>
 </template>
 
 <style scoped>
+h1 {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: var(--space-5);
+  padding-left: 0.85rem;
+
+  &::after {
+    margin-left: 0.25rem;
+    display: inline-block;
+    content: "";
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background-color: var(--color-highlight);
+  }
+}
+
 form {
   display: flex;
   flex-flow: column;
   gap: var(--space-4);
 }
 
-label {
-  display: flex;
-  flex-flow: column;
-  gap: var(--space-1);
-
-  span {
-    font-size: var(--font-small);
-    /* color: var(--color-muted); */
-  }
-}
-
-input {
-  padding: var(--padding-input);
-  border-radius: var(--border-radius);
-  border: var(--border);
-  box-shadow: none;
-  background-color: var(--color-white);
-}
-
 button {
   padding: var(--padding-button);
   border-radius: var(--border-radius);
-  border: var(--border);
+  border: var(--border-highlight);
   background-color: var(--background-color-darker);
+  background-color: var(--color-highlight-muted);
   cursor: pointer;
 
   &[type="submit"] {
-    margin-top: var(--space-3);
+    margin-top: var(--space-4);
   }
-}
-
-.v-enter-active,
-.v-leave-active {
-  transition: opacity 0.5s ease;
-}
-
-.v-enter-from,
-.v-leave-to {
-  opacity: 0;
 }
 </style>
