@@ -52,5 +52,9 @@ input {
   border-top-right-radius: var(--space-6);
   border-bottom-right-radius: var(--space-6);
   outline-offset: -4px;
+
+  /* &:user-invalid {
+    outline: 2px solid var(--color-highlight);
+  } */
 }
 </style>

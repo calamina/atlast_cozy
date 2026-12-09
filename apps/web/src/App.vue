@@ -3,15 +3,5 @@ import { RouterView } from "vue-router";
 </script>
 
 <template>
-  <main>
-    <RouterView />
-  </main>
+  <RouterView />
 </template>
-
-<style scoped>
-main {
-  display: grid;
-  height: 100svh;
-  place-items: center;
-}
-</style>

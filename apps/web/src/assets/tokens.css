@@ -18,7 +18,7 @@
   --background-color-darker: oklch(90% 0.0001 270);
   --color: oklch(30% 0.0001 270);
   --color-highlight: oklch(88% 0.3 290);
-  --color-highlight-muted: oklch(84% 0.19 300);
+  --color-highlight-muted: oklch(84% 0.19 300 / 0.6);
   --color-white: oklch(98% 0.0001 270);
   /* --color-muted: oklch(40% 0.0001 270); */
 
@@ -32,4 +32,13 @@
 
   --padding-input: var(--space-3) var(--space-5) var(--space-3);
   --padding-button: var(--space-3) var(--space-3) var(--space-3x);
+
+  /* LAYOUT */
+  --top-bar-height: 3rem;
+  --side-bar-width: 15rem;
+  --side-bar-padding: 2rem;
+
+  /* BUTTONS */
+  --button-height: 2rem;
+  --button-padding: 0 var(--space-3);
 }

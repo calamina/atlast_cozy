@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import { useMutation } from "@pinia/colada";
-import { authClient } from "@/auth-client";
+import { authService } from "@/services/auth.service";
 import router, { ROUTES } from "@/router";
 import FormInput from "@/components/FormInput.vue";
 // import Flowers from "@/components/Flowers.vue";
@@ -15,7 +15,7 @@ const {
   isLoading,
 } = useMutation({
   mutation: async (credentials: { username: string; password: string }) => {
-    const result = await authClient.signIn.username(credentials);
+    const result = await authService.signInWithUsername(credentials);
 
     if (result.error) {
       throw new Error(result.error.message ?? "Sign-in failed.", { cause: result.error.code });
@@ -43,22 +43,30 @@ function submitAuthForm() {
 </script>
 
 <template>
-  <form @submit.prevent="submitAuthForm">
-    <!-- <Flowers /> -->
-    <h1>Atlast</h1>
-    <FormInput label="Username" v-model="username" />
-    <FormInput label="Password" v-model="password" type="password" />
-    <p class="error" v-if="error" role="alert">
-      {{ error.message }}
-    </p>
-    <button :disabled="isLoading" type="submit">
-      {{ isLoading ? "Signing in..." : "Sign in" }}
-    </button>
-    <!-- <Flowers /> -->
-  </form>
+  <main>
+    <form @submit.prevent="submitAuthForm">
+      <!-- <Flowers /> -->
+      <h1>Atlast</h1>
+      <FormInput label="Username" v-model="username" />
+      <FormInput label="Password" v-model="password" type="password" />
+      <p class="error" v-if="error" role="alert">
+        {{ error.message }}
+      </p>
+      <button :disabled="isLoading" type="submit">
+        {{ isLoading ? "Signing in..." : "Sign in" }}
+      </button>
+      <!-- <Flowers /> -->
+    </form>
+  </main>
 </template>
 
 <style scoped>
+main {
+  display: grid;
+  height: 100svh;
+  place-items: center;
+}
+
 h1 {
   text-align: center;
   font-size: 2rem;
@@ -94,5 +102,14 @@ button {
   &[type="submit"] {
     margin-top: var(--space-4);
   }
+}
+
+.error {
+  padding: 0 var(--space-3);
+  border-radius: var(--border-radius);
+  font-style: italic;
+  opacity: 0.8;
+  font-size: var(--font-small);
+  text-align: center;
 }
 </style>
