@@ -3,18 +3,20 @@ import SearchDialog from "@/components/SearchDialog.vue";
 import SideBar from "@/components/SideBar.vue";
 import TopBar from "@/components/TopBar.vue";
 import { onKeyStroke } from "@vueuse/core";
-import { onMounted, ref } from "vue";
+import { onBeforeUnmount, onMounted, ref, watch } from "vue";
+import { useRoute } from "vue-router";
 
+const route = useRoute();
 const isSearching = ref(false);
 
 const openSearch = () => {
   isSearching.value = true;
-  document.body.classList.add("modal-open");
+  document.body.classList.add("dialog-open");
 };
 
 const closeSearch = () => {
   isSearching.value = false;
-  document.body.classList.remove("modal-open");
+  document.body.classList.remove("dialog-open");
 };
 
 onMounted(() => {
@@ -28,6 +30,10 @@ onMounted(() => {
     }
   });
 });
+
+onBeforeUnmount(closeSearch);
+
+watch(() => route.fullPath, closeSearch);
 </script>
 
 <template>

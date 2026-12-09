@@ -51,15 +51,14 @@ const closeDialog = () => dialogElement.value?.close();
           v-for="result in data.list"
           :key="result.pageid"
           class="result"
-          :href="`https://en.wikipedia.org/?curid=${result.pageid}`"
-          target="_blank"
-          rel="noopener noreferrer"
+          @click="closeDialog()"
         >
           <img
             v-if="result.thumbnailUrl"
             class="thumbnail"
             :src="result.thumbnailUrl"
             :alt="`Thumbnail for ${result.title}`"
+            loading="lazy"
           />
           <div v-else class="thumbnail thumbnail-placeholder" aria-hidden="true">:)</div>
           <div class="result-copy">

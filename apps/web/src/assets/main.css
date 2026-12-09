@@ -16,8 +16,8 @@
   body {
     background-color: var(--background-color);
 
-    &.modal-open {
-      overflow: clip;
+    &.dialog-open {
+      overflow: hidden;
     }
   }
 

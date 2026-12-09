@@ -21,6 +21,7 @@ aside {
   padding-top: var(--top-bar-height);
   padding-left: var(--side-bar-padding);
   padding-right: var(--side-bar-padding);
+  border-right: var(--border);
   /* background-color: antiquewhite; */
   z-index: 1;
 }

@@ -38,7 +38,8 @@ header {
   align-items: center;
   width: 100vw;
   height: var(--top-bar-height);
-  /* background-color: aliceblue; */
+  background-color: var(--background-color);
+  border-bottom: var(--border);
   z-index: 2;
 }
 
