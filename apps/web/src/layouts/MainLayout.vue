@@ -77,5 +77,4 @@ main {
   max-width: var(--main-content-width);
   margin: 0;
 }
-
 </style>

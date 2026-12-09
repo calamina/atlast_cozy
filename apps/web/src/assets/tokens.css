@@ -35,19 +35,19 @@
   --padding-button: var(--space-3) var(--space-3) var(--space-3x);
 
   /* LAYOUT */
-  --top-bar-height: 3rem;
+  --top-bar-height: 5rem;
   --side-bar-width: 15rem;
   --side-bar-padding: 2rem;
   --side-bar-padding-left: var(--side-bar-padding);
   --main-content-width: 43rem;
-  --main-content-side-padding: var(--space-8);
+  --main-content-side-padding: var(--space-5);
   --main-content-container-width: calc(var(--main-content-width) + var(--main-content-side-padding) + var(--main-content-side-padding));
   --layout-columns: minmax(0, 1fr);
   --layout-sidebar-column: 1;
   --layout-content-column: 1;
 
   /* BUTTONS */
-  --button-height: 2rem;
+  --button-height: 2.5rem;
   --button-padding: 0 var(--space-3);
 }
 
@@ -57,6 +57,6 @@
       minmax(0, 1fr) var(--side-bar-width) minmax(0, min(var(--main-content-container-width), calc(100vw - var(--side-bar-width)))) minmax(0, 1fr);
     --layout-sidebar-column: 2;
     --layout-content-column: 3;
-    --main-content-side-padding: var(--space-16);
+    --main-content-side-padding: var(--space-8);
   }
 }

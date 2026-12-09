@@ -38,7 +38,6 @@ header {
   width: 100vw;
   height: var(--top-bar-height);
   background-color: var(--background-color);
-  border-bottom: var(--border);
   z-index: 2;
 }
 
@@ -51,7 +50,7 @@ header {
   padding-left: var(--side-bar-padding-left);
   padding-right: var(--side-bar-padding);
   text-decoration: none;
-  font-size: 1rem;
+  font-size: 1.5rem;
   font-weight: 700;
   flex-shrink: 0;
 
@@ -117,12 +116,12 @@ button {
 .search {
   display: flex;
   flex-flow: row nowrap;
-  gap: var(--space-1);
-  background-color: var(--color-white);
+  gap: var(--space-3);
   padding: var(--space-4);
+  background-color: var(--background-color-darker);
 
   :not(.icon) {
-    font-size: 0.8rem;
+    font-size: 0.9rem;
   }
 }
 

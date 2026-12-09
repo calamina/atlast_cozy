@@ -46,6 +46,7 @@ article {
   display: flex;
   display: grid;
   justify-content: start;
+  gap: var(--space-2);
 }
 
 .info {
