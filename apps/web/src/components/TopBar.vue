@@ -17,9 +17,7 @@ const signOut = async () => {
 
 <template>
   <header>
-    <!-- <p class="logo"> -->
     <router-link class="logo" :to="ROUTES.HOME.path">Atlast</router-link>
-    <!-- </p> -->
     <div class="actions">
       <button type="button" class="search" @click="$emit('search')">
         <span class="icon">&#x2315;</span>
@@ -76,13 +74,10 @@ header {
   width: 100%;
   max-width: var(--main-content-container-width);
   margin: 0;
-  padding: 0 var(--space-8);
-
-  /* padding: 0 var(--space-3); */
-  /* padding: 2rem; */
+  padding: 0 var(--main-content-side-padding);
 }
 
-@media (width < 60rem) {
+@media (width < 70rem) {
   header {
     grid-template-columns: auto minmax(0, 1fr);
   }
@@ -116,8 +111,6 @@ button {
     flex-shrink: 0;
     border: none;
     background-color: transparent;
-    /* border-radius: 50%; */
-    /* background-color: var(--background-color-darker); */
   }
 }
 
@@ -139,6 +132,5 @@ kbd {
   padding: 0 0.25rem 0.05rem;
   font-weight: 600;
   flex-shrink: 0;
-  /* box-shadow: 0 0.1rem 0 0.1rem var(--background-color-darker); */
 }
 </style>

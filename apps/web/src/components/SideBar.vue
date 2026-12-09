@@ -24,7 +24,7 @@ aside {
   z-index: 1;
 }
 
-@media (width < 60rem) {
+@media (width < 70rem) {
   aside {
     position: fixed;
     top: 0;

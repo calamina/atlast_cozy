@@ -13,6 +13,7 @@
   --space-6: 1.4rem;
   --space-7: 2rem;
   --space-8: 3rem;
+  --space-16: calc(var(--space-8) + var(--space-8));
 
   --background-color: oklch(95% 0.0001 270);
   --background-color-darker: oklch(90% 0.0001 270);
@@ -39,9 +40,8 @@
   --side-bar-padding: 2rem;
   --side-bar-padding-left: var(--side-bar-padding);
   --main-content-width: 43rem;
-  --main-content-container-width: calc(
-    var(--main-content-width) + var(--space-8) + var(--space-8)
-  );
+  --main-content-side-padding: var(--space-8);
+  --main-content-container-width: calc(var(--main-content-width) + var(--main-content-side-padding) + var(--main-content-side-padding));
   --layout-columns: minmax(0, 1fr);
   --layout-sidebar-column: 1;
   --layout-content-column: 1;
@@ -51,19 +51,12 @@
   --button-padding: 0 var(--space-3);
 }
 
-@media (width >= 60rem) {
+@media (width >=70rem) {
   :root {
     --layout-columns:
-      minmax(0, 1fr) var(--side-bar-width)
-      minmax(
-        0,
-        min(
-          var(--main-content-container-width),
-          calc(100vw - var(--side-bar-width))
-        )
-      )
-      minmax(0, 1fr);
+      minmax(0, 1fr) var(--side-bar-width) minmax(0, min(var(--main-content-container-width), calc(100vw - var(--side-bar-width)))) minmax(0, 1fr);
     --layout-sidebar-column: 2;
     --layout-content-column: 3;
+    --main-content-side-padding: var(--space-16);
   }
 }
