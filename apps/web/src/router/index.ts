@@ -1,8 +1,5 @@
 import { authService } from "@/services/auth.service";
 import { createRouter, createWebHistory } from "vue-router";
-import AuthView from "@/views/AuthView.vue";
-import HomeView from "@/views/HomeView.vue";
-import MainLayout from "@/layouts/MainLayout.vue";
 
 export const ROUTES = {
   HOME: {
@@ -12,6 +9,10 @@ export const ROUTES = {
   AUTH: {
     path: "/auth",
     name: "auth",
+  },
+  MEDIA: {
+    path: "/media/:title",
+    name: "media",
   },
 } as const;
 
@@ -25,12 +26,18 @@ const router = createRouter({
   routes: [
     {
       path: ROUTES.HOME.path,
-      component: MainLayout,
+      component: () => import("@/layouts/MainLayout.vue"),
       children: [
         {
           path: "",
           name: ROUTES.HOME.name,
-          component: HomeView,
+          component: () => import("@/views/HomeView.vue"),
+          meta: { access: ACCESS.AUTHENTICATED },
+        },
+        {
+          path: ROUTES.MEDIA.path,
+          name: ROUTES.MEDIA.name,
+          component: () => import("@/views/MediaView.vue"),
           meta: { access: ACCESS.AUTHENTICATED },
         },
       ],
@@ -38,7 +45,7 @@ const router = createRouter({
     {
       name: ROUTES.AUTH.name,
       path: ROUTES.AUTH.path,
-      component: AuthView,
+      component: () => import("@/views/AuthView.vue"),
       meta: { access: ACCESS.GUEST },
     },
   ],

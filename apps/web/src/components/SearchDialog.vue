@@ -4,6 +4,7 @@ import { useQuery } from "@pinia/colada";
 import { computed, onMounted, ref, watch } from "vue";
 import { searchWikipedia } from "@/services/wiki.service";
 import type { SearchResults } from "api-contract";
+import { ROUTES } from "@/router";
 
 const emit = defineEmits<{
   (event: "close"): void;
@@ -42,14 +43,18 @@ const closeDialog = () => dialogElement.value?.close();
       <button type="button" class="close" @click="closeDialog()">&#x2717;</button>
     </div>
     <div class="content">
-      <p v-if="!search">go on !</p>
-      <p v-else-if="hasPendingSearch || isLoading">Searching...</p>
+      <p v-if="hasPendingSearch">Typing...</p>
+      <p v-if="isLoading">Searching...</p>
       <p v-else-if="error" role="alert">{{ error.message }}</p>
-      <p v-else-if="!data?.list.length">No results found.</p>
-      <template v-else>
-        <a
+      <p v-else-if="search && !hasPendingSearch && !data?.list.length">No results found.</p>
+      <template v-else-if="data">
+        <router-link
+          :to="{
+            name: ROUTES.MEDIA.name,
+            params: { title: result.title.replaceAll(' ', '_') },
+          }"
           v-for="result in data.list"
-          :key="result.pageid"
+          :key="result.title"
           class="result"
           @click="closeDialog()"
         >
@@ -61,11 +66,11 @@ const closeDialog = () => dialogElement.value?.close();
             loading="lazy"
           />
           <div v-else class="thumbnail thumbnail-placeholder" aria-hidden="true">:)</div>
-          <div class="result-copy">
-            <strong>{{ result.title }}</strong>
-            <span>{{ result.snippet.replace(/<[^>]*>/g, "") }}</span>
+          <div class="result-info">
+            <h3>{{ result.title }}</h3>
+            <span class="description">{{ result.snippet }}</span>
           </div>
-        </a>
+        </router-link>
       </template>
     </div>
   </dialog>
@@ -129,6 +134,7 @@ button {
     width: var(--button-height);
     justify-content: center;
     flex-shrink: 0;
+    font-size: 1.2rem;
     border: none;
     background-color: transparent;
   }
@@ -179,16 +185,27 @@ input {
   &:hover {
     background-color: var(--color-white);
   }
-
-  &:hover .result-copy strong {
-    text-decoration: underline;
-  }
 }
 
-.result-copy {
+.result-info {
   display: flex;
   flex-flow: column;
   gap: var(--space-1);
+  min-width: 0;
+}
+
+h3 {
+  font-size: 1.2rem;
+  font-weight: 650;
+}
+
+.description {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  line-height: 1.2;
 }
 
 .thumbnail {

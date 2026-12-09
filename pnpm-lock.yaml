@@ -210,6 +210,9 @@ catalogs:
     drizzle-orm:
       specifier: 1.0.0-rc.6
       version: 1.0.0-rc.6
+    entities:
+      specifier: ^7.0.1
+      version: 7.0.1
     pinia:
       specifier: ^4.0.3
       version: 4.1.0
@@ -263,6 +266,9 @@ importers:
       drizzle-orm:
         specifier: 'catalog:'
         version: 1.0.0-rc.6(@libsql/client@0.18.0)(zod@4.6.7)
+      entities:
+        specifier: 'catalog:'
+        version: 7.0.1
       hono:
         specifier: ^4.13.16
         version: 4.13.23

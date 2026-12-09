@@ -2,6 +2,7 @@ import { serve } from "@hono/node-server";
 import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { auth } from "./services/auth.js";
+import { mediaRoutes } from "./routes/media.js";
 import { searchRoutes } from "./routes/search.js";
 
 const app = new Hono();
@@ -18,6 +19,7 @@ app.on(["POST", "GET"], "/api/auth/*", (c) => auth.handler(c.req.raw));
 app.use("/api/*", cors(corsOptions));
 
 app.route("/api", searchRoutes);
+app.route("/api", mediaRoutes);
 
 serve({
   fetch: app.fetch,

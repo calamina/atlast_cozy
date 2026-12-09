@@ -56,6 +56,6 @@ watch(() => route.fullPath, closeSearch);
 main {
   max-width: 43rem;
   margin: 0 auto;
-  padding: var(--space-3);
+  padding: var(--space-3) 0;
 }
 </style>

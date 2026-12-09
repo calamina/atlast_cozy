@@ -70,10 +70,10 @@ header {
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  padding: 0 var(--space-3);
-
   max-width: 43rem;
   margin: 0 auto;
+
+  /* padding: 0 var(--space-3); */
   /* padding: 2rem; */
 }
 
