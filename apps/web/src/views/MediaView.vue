@@ -79,6 +79,7 @@ img {
   max-width: 100%;
   max-height: 22rem;
   object-fit: contain;
+  border-radius: var(--space-2);
 }
 
 .wikilink::after {

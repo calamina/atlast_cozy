@@ -1,4 +1,5 @@
 <template>
+  <img src="../assets/cat.jpg" alt="mimi cat" />
   <h1>Home :)</h1>
   <p>
     Lorem, ipsum dolor sit amet consectetur adipisicing elit. Natus, qui. Nesciunt eos, provident
@@ -10,8 +11,21 @@
 
 <style scoped>
 h1 {
-  margin-bottom: var(--space-5);
+  padding-top: var(--space-3);
+  padding-bottom: var(--space-3);
   font-size: 1.6rem;
   font-weight: 650;
+}
+
+img {
+  width: auto;
+  max-width: 100%;
+  max-height: 22rem;
+  object-fit: contain;
+  border-radius: var(--space-2);
+}
+
+p {
+  line-height: 1.5;
 }
 </style>
