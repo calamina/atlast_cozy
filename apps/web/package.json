@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vp dev",
-    "build": "run-p type-check \"build-only {@}\" --",
+    "dev": "vp run prepare && vp dev",
+    "build": "vp run prepare && vp run type-check && vp run build-only",
     "preview": "vp preview",
     "test:unit": "vp test",
     "build-only": "vp build",
@@ -16,12 +16,15 @@
     "format": "vp fmt src/"
   },
   "dependencies": {
+    "api-contract": "workspace:*",
     "@pinia/colada": "catalog:",
     "@vue/devtools-api": "catalog:",
+    "@vueuse/core": "catalog:",
     "better-auth": "catalog:",
     "pinia": "catalog:",
     "vue": "^3.5.42",
-    "vue-router": "^5.3.1"
+    "vue-router": "^5.3.1",
+    "zod": "catalog:"
   },
   "devDependencies": {
     "@tsconfig/node24": "^24.0.5",

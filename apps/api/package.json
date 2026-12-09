@@ -2,8 +2,8 @@
   "name": "api",
   "type": "module",
   "scripts": {
-    "dev": "tsx watch src/index.ts",
-    "build": "tsc",
+    "dev": "vp run prepare && tsx watch src/index.ts",
+    "build": "vp run prepare && tsc",
     "start": "node dist/index.js",
     "db:generate": "drizzle-kit generate --config=drizzle.config.ts",
     "db:migrate": "drizzle-kit migrate --config=drizzle.config.ts"
@@ -11,10 +11,12 @@
   "dependencies": {
     "@hono/node-server": "^2.1.3",
     "@libsql/client": "catalog:",
+    "api-contract": "workspace:*",
     "better-auth": "catalog:",
     "dotenv": "catalog:",
     "drizzle-orm": "catalog:",
-    "hono": "^4.13.16"
+    "hono": "^4.13.16",
+    "zod": "catalog:"
   },
   "devDependencies": {
     "@types/node": "^26.1.1",

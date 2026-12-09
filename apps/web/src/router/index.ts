@@ -1,7 +1,8 @@
-import { authClient } from "@/auth-client";
+import { authService } from "@/services/auth.service";
 import { createRouter, createWebHistory } from "vue-router";
 import AuthView from "@/views/AuthView.vue";
 import HomeView from "@/views/HomeView.vue";
+import MainLayout from "@/layouts/MainLayout.vue";
 
 export const ROUTES = {
   HOME: {
@@ -23,10 +24,16 @@ const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
     {
-      name: ROUTES.HOME.name,
       path: ROUTES.HOME.path,
-      component: HomeView,
-      meta: { access: ACCESS.AUTHENTICATED },
+      component: MainLayout,
+      children: [
+        {
+          path: "",
+          name: ROUTES.HOME.name,
+          component: HomeView,
+          meta: { access: ACCESS.AUTHENTICATED },
+        },
+      ],
     },
     {
       name: ROUTES.AUTH.name,
@@ -41,7 +48,7 @@ router.beforeEach(async (to) => {
   const isGuestRoute = to.meta.access === ACCESS.GUEST;
 
   try {
-    const { data: session, error } = await authClient.getSession();
+    const { data: session, error } = await authService.getSession();
 
     if (error) {
       return isGuestRoute

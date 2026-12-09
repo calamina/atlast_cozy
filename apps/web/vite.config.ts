@@ -93,6 +93,14 @@ export default defineConfig({
     ],
   },
   plugins: lazyPlugins(() => [vue(), vueDevTools()]),
+  run: {
+    tasks: {
+      prepare: {
+        command: 'node -e "process.exit(0)"',
+        dependsOn: [{ task: "build", from: "dependencies" }],
+      },
+    },
+  },
   resolve: {
     alias: {
       "@": fileURLToPath(new URL("./src", import.meta.url)),

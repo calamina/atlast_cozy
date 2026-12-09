@@ -1,7 +1,7 @@
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
-import { account, session, user, verification } from "./db/auth-schema.js";
-import { db } from "./db.js";
+import { account, session, user, verification } from "../db/auth-schema.js";
+import { db } from "../db.js";
 import { username } from "better-auth/plugins";
 
 export const auth = betterAuth({
@@ -14,16 +14,20 @@ export const auth = betterAuth({
     enabled: true,
     requireEmailVerification: true,
     sendResetPassword: async ({ user, url, token }) => {
+      // oxlint-disable-next-line no-console
       console.info(`Verification link for ${user.email}: ${url}`);
+      // oxlint-disable-next-line no-console
       console.info(`Token: ${token}`);
     },
     onPasswordReset: async ({ user }) =>
-      console.log(`Password for user ${user.email} has been reset.`),
+      // oxlint-disable-next-line no-console
+      console.info(`Password for user ${user.email} has been reset.`),
   },
   plugins: [username()],
   emailVerification: {
     sendOnSignUp: true,
     sendVerificationEmail: async ({ user, url }) =>
+      // oxlint-disable-next-line no-console
       console.info(`Verification link for ${user.email}: ${url}`),
   },
 });
