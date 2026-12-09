@@ -43,7 +43,6 @@ const { data, error, isLoading } = useQuery<WikipediaPageSummary>({
 
 <style scoped>
 article {
-  padding-top: var(--space-8);
   display: flex;
   display: grid;
   justify-content: start;

@@ -34,7 +34,8 @@ const signOut = async () => {
 <style scoped>
 header {
   position: fixed;
-  display: flex;
+  display: grid;
+  grid-template-columns: var(--layout-columns);
   align-items: center;
   width: 100vw;
   height: var(--top-bar-height);
@@ -46,9 +47,11 @@ header {
 .logo {
   display: flex;
   align-items: center;
-  width: var(--side-bar-width);
+  grid-column: var(--layout-sidebar-column);
+  width: 100%;
   height: var(--top-bar-height);
-  padding: 0 var(--side-bar-padding);
+  padding-left: var(--side-bar-padding-left);
+  padding-right: var(--side-bar-padding);
   text-decoration: none;
   font-size: 1rem;
   font-weight: 700;
@@ -66,15 +69,37 @@ header {
 }
 
 .actions {
+  grid-column: var(--layout-content-column);
   display: flex;
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  max-width: 43rem;
-  margin: 0 auto;
+  max-width: var(--main-content-container-width);
+  margin: 0;
+  padding: 0 var(--space-8);
 
   /* padding: 0 var(--space-3); */
   /* padding: 2rem; */
+}
+
+@media (width < 60rem) {
+  header {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .logo {
+    grid-column: 1;
+    width: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .actions {
+    grid-column: 2;
+    min-width: 0;
+    padding-left: 0;
+    padding-right: 1rem;
+  }
 }
 
 button {
@@ -113,6 +138,7 @@ kbd {
   border: var(--border);
   padding: 0 0.25rem 0.05rem;
   font-weight: 600;
+  flex-shrink: 0;
   /* box-shadow: 0 0.1rem 0 0.1rem var(--background-color-darker); */
 }
 </style>

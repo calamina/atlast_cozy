@@ -37,8 +37,33 @@
   --top-bar-height: 3rem;
   --side-bar-width: 15rem;
   --side-bar-padding: 2rem;
+  --side-bar-padding-left: var(--side-bar-padding);
+  --main-content-width: 43rem;
+  --main-content-container-width: calc(
+    var(--main-content-width) + var(--space-8) + var(--space-8)
+  );
+  --layout-columns: minmax(0, 1fr);
+  --layout-sidebar-column: 1;
+  --layout-content-column: 1;
 
   /* BUTTONS */
   --button-height: 2rem;
   --button-padding: 0 var(--space-3);
+}
+
+@media (width >= 60rem) {
+  :root {
+    --layout-columns:
+      minmax(0, 1fr) var(--side-bar-width)
+      minmax(
+        0,
+        min(
+          var(--main-content-container-width),
+          calc(100vw - var(--side-bar-width))
+        )
+      )
+      minmax(0, 1fr);
+    --layout-sidebar-column: 2;
+    --layout-content-column: 3;
+  }
 }

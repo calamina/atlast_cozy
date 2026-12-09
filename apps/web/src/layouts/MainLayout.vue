@@ -37,25 +37,45 @@ watch(() => route.fullPath, closeSearch);
 </script>
 
 <template>
-  <TopBar @search="openSearch()" />
-  <SideBar />
-  <div class="content">
-    <main>
-      <RouterView />
-    </main>
+  <div class="layout">
+    <TopBar @search="openSearch()" />
+    <SideBar />
+    <div class="content">
+      <div class="main-container">
+        <main>
+          <RouterView />
+        </main>
+      </div>
+    </div>
+    <SearchDialog v-if="isSearching" @close="closeSearch()" />
   </div>
-  <SearchDialog v-if="isSearching" @close="closeSearch()" />
 </template>
 
 <style scoped>
+.layout {
+  display: grid;
+  grid-template-columns: var(--layout-columns);
+  align-items: start;
+  min-height: 100vh;
+}
+
 .content {
+  grid-column: var(--layout-content-column);
+  grid-row: 1;
+  min-width: 0;
   padding-top: var(--top-bar-height);
-  padding-left: var(--side-bar-width);
+}
+
+.main-container {
+  width: 100%;
+  max-width: var(--main-content-container-width);
+  padding: var(--space-8);
 }
 
 main {
-  max-width: 43rem;
-  margin: 0 auto;
-  padding: var(--space-3) 0;
+  width: 100%;
+  max-width: var(--main-content-width);
+  margin: 0;
 }
+
 </style>
