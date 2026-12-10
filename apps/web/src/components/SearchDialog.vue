@@ -105,7 +105,6 @@ dialog {
 
 dialog::backdrop {
   background-color: rgb(0 0 0 / 40%);
-  backdrop-filter: blur(10px);
   opacity: 1;
 
   @starting-style {
