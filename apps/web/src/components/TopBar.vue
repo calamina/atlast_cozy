@@ -109,7 +109,7 @@ button {
     width: var(--button-height);
     flex-shrink: 0;
     border: none;
-    background-color: transparent;
+    background-color: var(--background-color-darker);
   }
 }
 
