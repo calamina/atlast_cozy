@@ -49,6 +49,22 @@
   /* BUTTONS */
   --button-height: 2.5rem;
   --button-padding: 0 var(--space-3);
+
+  /* INPUTS */
+  --input-height: 2.75rem;
+
+  /* FORM */
+  --favorite: #dc6389;
+  --score: #b97749cc;
+  --score-text: #a7734e;
+  --score-background: #dc956344;
+
+  /* STATUS */
+  --status-planning: #dcbc6377;
+  --status-completed: #a4dc6377;
+  --status-ongoing: #63cedc77;
+  --status-paused: #b6cccf77;
+  --status-dropped: #dc848477;
 }
 
 @media (width >=70rem) {

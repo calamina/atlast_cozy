@@ -4,6 +4,7 @@ import { useQuery } from "@pinia/colada";
 import { useRoute } from "vue-router";
 import { getMedia } from "@/services/wiki.service";
 import type { WikipediaPageSummary } from "api-contract";
+import MediaForm from "@/components/MediaForm.vue";
 
 const route = useRoute();
 const routeTitle = computed(() =>
@@ -38,6 +39,7 @@ const { data, error, isLoading } = useQuery<WikipediaPageSummary>({
         >Wikipedia</a
       >
     </div>
+    <MediaForm :data="null" />
   </article>
 </template>
 
@@ -53,6 +55,7 @@ article {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  margin-bottom: var(--space-6);
 }
 
 h1 {

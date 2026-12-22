@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useId } from "vue";
+
 const {
   label,
   type = "text",
@@ -10,51 +12,36 @@ const {
 }>();
 
 const model = defineModel<string>();
+const inputId = useId();
 </script>
 
 <template>
-  <label>
-    <span> {{ label }} </span>
-    <input v-model="model" :type="type" :required="required" />
-  </label>
+  <div>
+    <label :for="inputId"> {{ label }} </label>
+    <input :id="inputId" v-model="model" :type="type" :required="required" />
+  </div>
 </template>
 
 <style scoped>
-label {
+div {
   display: flex;
-  display: grid;
-  grid-template-columns: 8rem 1fr;
-  align-items: center;
-  justify-content: center;
-  /* flex-flow: column; */
+  flex-flow: column;
+  gap: var(--space-1);
 }
 
-span {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  /* font-size: var(--font-small); */
-  padding: var(--padding-input);
-  text-align: center;
-  border: var(--border);
-  border-right: none;
+label {
   font-weight: 460;
   height: 100%;
-  border-top-left-radius: var(--space-6);
-  border-bottom-left-radius: var(--space-6);
+  padding-left: var(--space-4);
 }
 
 input {
   padding: var(--padding-input);
+  height: var(--input-height);
   border: var(--border);
   box-shadow: none;
   background-color: var(--color-white);
-  border-top-right-radius: var(--space-6);
-  border-bottom-right-radius: var(--space-6);
+  border-radius: var(--space-6);
   outline-offset: -4px;
-
-  /* &:user-invalid {
-    outline: 2px solid var(--color-highlight);
-  } */
 }
 </style>

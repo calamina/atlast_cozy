@@ -6,8 +6,10 @@ import router, { ROUTES } from "@/router";
 import FormInput from "@/components/FormInput.vue";
 // import Flowers from "@/components/Flowers.vue";
 
-const username = ref("");
-const password = ref("");
+const form = ref({
+  username: "",
+  password: "",
+});
 
 const {
   mutate: signIn,
@@ -36,8 +38,8 @@ const {
 
 function submitAuthForm() {
   signIn({
-    username: username.value,
-    password: password.value,
+    username: form.value.username,
+    password: form.value.password,
   });
 }
 </script>
@@ -47,8 +49,8 @@ function submitAuthForm() {
     <form @submit.prevent="submitAuthForm">
       <!-- <Flowers /> -->
       <h1>Atlast</h1>
-      <FormInput label="Username" v-model="username" />
-      <FormInput label="Password" v-model="password" type="password" />
+      <FormInput label="Username" v-model="form.username" />
+      <FormInput label="Password" v-model="form.password" type="password" />
       <p class="error" v-if="error" role="alert">
         {{ error.message }}
       </p>

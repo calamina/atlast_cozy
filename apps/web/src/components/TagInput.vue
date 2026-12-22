@@ -101,7 +101,7 @@ onKeyStroke(
   gap: var(--space-2);
   min-width: 0;
   margin: 0;
-  height: 3rem;
+  height: var(--input-height);
   padding: var(--space-2);
   border: var(--border);
   background-color: var(--color-white);
