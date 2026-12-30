@@ -145,31 +145,35 @@ label {
   width: 100%;
   display: flex;
   align-items: center;
-  gap: var(--space-4);
+  gap: var(--space-2);
   background-color: var(--color-white);
   border-radius: var(--border-radius);
+
+  &:has(input:focus-visible) {
+    outline-offset: -3px;
+    outline: 2px solid var(--color);
+  }
 }
 
 input {
   width: 100%;
   height: var(--input-height);
-  padding: 0 var(--space-3);
+  padding-right: var(--space-3);
   border: none;
   background-color: transparent;
-  outline-offset: -3px;
+  outline: none;
   border-top-right-radius: var(--border-radius);
   border-bottom-right-radius: var(--border-radius);
 }
 
 .content {
+  display: flex;
+  flex-flow: column;
+  gap: var(--space-3);
   flex: 0 1 auto;
   min-height: 0;
   overflow-y: auto;
   padding-bottom: var(--space-6);
-}
-
-.result-count {
-  font-size: 0.8rem;
 }
 
 .result {
@@ -181,8 +185,13 @@ input {
   text-decoration: none;
   border-radius: var(--space-5);
 
-  &:hover {
+  &:hover,
+  &:focus-visible {
     background-color: var(--color-white);
+  }
+
+  &:focus-visible {
+    outline-offset: -2px;
   }
 }
 
