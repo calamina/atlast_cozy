@@ -30,17 +30,18 @@ div {
 }
 
 label {
-  font-weight: 460;
   height: 100%;
-  padding-left: var(--space-4);
+  font-variant: small-caps;
+  text-transform: lowercase;
+  font-weight: 600;
 }
 
 input {
   padding: var(--padding-input);
   height: var(--input-height);
-  border: var(--border);
+  border: none;
   box-shadow: none;
-  background-color: var(--color-white);
+  background-color: var(--background-color-darker);
   border-radius: var(--space-6);
   outline-offset: -4px;
 }

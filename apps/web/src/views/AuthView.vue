@@ -96,13 +96,13 @@ form {
 button {
   padding: var(--padding-button);
   border-radius: var(--border-radius);
-  border: var(--border-highlight);
-  background-color: var(--background-color-darker);
+  border: none;
   background-color: var(--color-highlight-muted);
+  color: var(--color-highlight-text);
   cursor: pointer;
 
   &[type="submit"] {
-    margin-top: var(--space-4);
+    margin-top: var(--space-3);
   }
 }
 
