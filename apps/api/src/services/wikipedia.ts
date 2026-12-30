@@ -203,7 +203,7 @@ function toWikipediaPageSummary(
     description: summary.description,
     extract: summary.extract,
     thumbnailUrl: summary.thumbnail?.source ?? summary.originalimage?.source,
-    mediaType: getMediaTypeFromSummary(summary.description, summary.extract),
+    type: getMediaTypeFromSummary(summary.description, summary.extract),
   };
 }
 

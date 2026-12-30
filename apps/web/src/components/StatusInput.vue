@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import type { MediaStatus } from "./MediaForm.vue";
+import { MediaStatus } from "api-contract";
 
-const status = defineModel<MediaStatus>({ default: "completed" });
+const status = defineModel<MediaStatus>({ default: MediaStatus.COMPLETED });
 
-const list: Array<MediaStatus> = ["completed", "dropped", "ongoing", "paused", "planning"];
+const list = Object.values(MediaStatus);
 </script>
 
 <template>

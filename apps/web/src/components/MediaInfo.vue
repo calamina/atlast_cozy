@@ -1,4 +1,6 @@
 <script setup lang="ts">
+// import type { MediaType } from "api-contract";
+
 defineProps<{
   data: {
     title: string;
@@ -7,7 +9,7 @@ defineProps<{
     url?: string | undefined;
     description?: string | undefined;
     thumbnailUrl?: string | undefined;
-    mediaType?: "book" | "comic" | "game" | "movie" | "series" | undefined;
+    // type?: MediaType | undefined;
   };
 }>();
 </script>

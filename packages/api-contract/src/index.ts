@@ -11,7 +11,25 @@ export const SearchResultsSchema = z.object({
   list: z.array(WikiResultSchema),
 });
 
-export const MediaTypeSchema = z.enum(["movie", "series", "game", "comic", "book"]);
+export const MediaType = {
+  MOVIE: "movie",
+  SERIES: "series",
+  GAME: "game",
+  COMIC: "comic",
+  BOOK: "book",
+} as const;
+
+export const MediaTypeSchema = z.enum(MediaType);
+
+export const MediaStatus = {
+  COMPLETED: "completed",
+  PLANNING: "planning",
+  ONGOING: "ongoing",
+  DROPPED: "dropped",
+  PAUSED: "paused",
+} as const;
+
+export const MediaStatusSchema = z.enum(MediaStatus);
 
 export const WikipediaPageSummarySchema = z.object({
   title: z.string(),
@@ -20,7 +38,7 @@ export const WikipediaPageSummarySchema = z.object({
   description: z.string().optional(),
   extract: z.string(),
   thumbnailUrl: z.url().optional(),
-  mediaType: MediaTypeSchema.optional(),
+  type: MediaTypeSchema.optional(),
 });
 
 export const ApiErrorSchema = z.object({
@@ -28,8 +46,18 @@ export const ApiErrorSchema = z.object({
   code: z.string().optional(),
 });
 
+export interface MediaForm {
+  favorite: boolean;
+  status: MediaStatus | undefined;
+  type: MediaType | undefined;
+  rating: number | undefined;
+  note: string | undefined;
+  tags: Array<string>;
+}
+
 export type WikiResult = z.infer<typeof WikiResultSchema>;
 export type SearchResults = z.infer<typeof SearchResultsSchema>;
 export type WikipediaPageSummary = z.infer<typeof WikipediaPageSummarySchema>;
 export type MediaType = z.infer<typeof MediaTypeSchema>;
+export type MediaStatus = z.infer<typeof MediaStatusSchema>;
 export type ApiError = z.infer<typeof ApiErrorSchema>;

@@ -35,10 +35,10 @@ const { data, error, isLoading } = useQuery<WikipediaPageSummary>({
     <!-- <Transition mode="out-in"> -->
     <!-- <MediaAdd v-if="edit" @click="edit = false" /> -->
     <!-- todo :: flag or computed for edit cancel, edit is wrong for canceling media updates -->
-    <!-- <MediaForm v-else :data="{ type: data.mediaType }" @cancel="edit = true" /> -->
+    <!-- <MediaForm v-else :data="{ type: data.type }" @cancel="edit = true" /> -->
     <!-- </Transition> -->
     <!-- todo :: later show compact info if media in collection, else form -->
-    <MediaForm :data="{ type: data.mediaType }" @cancel="edit = false" />
+    <MediaForm :data="{ type: data.type }" @cancel="edit = false" />
   </article>
 </template>
 

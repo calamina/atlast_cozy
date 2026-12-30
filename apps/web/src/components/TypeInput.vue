@@ -1,17 +1,17 @@
 <script setup lang="ts">
-import type { MediaCategory } from "./MediaForm.vue";
+import { MediaType } from "api-contract";
 
-const category = defineModel<MediaCategory>({ default: "book" });
+const type = defineModel<MediaType>({ default: MediaType.BOOK });
 
-const list: Array<MediaCategory> = ["book", "comic", "game", "movie", "series"];
+const list = Object.values(MediaType);
 </script>
 
 <template>
   <fieldset>
-    <legend>Category</legend>
+    <legend>Type</legend>
     <label v-for="el in list" :for="el">
-      <span :class="{ active: category === el }"> {{ el }} </span>
-      <input type="radio" v-model="category" :value="el" :id="el" :checked="category === el" />
+      <span :class="{ active: type === el }"> {{ el }} </span>
+      <input type="radio" v-model="type" :value="el" :id="el" :checked="type === el" />
     </label>
   </fieldset>
 </template>
@@ -51,7 +51,6 @@ span {
   padding: 0 var(--space-5);
   font-weight: 550;
   height: var(--input-height);
-  /* border: var(--border); */
   border-radius: var(--space-6);
   background-color: var(--background-color-darker);
   color: var(--color-soft);
@@ -63,7 +62,7 @@ span {
 }
 
 label:has(input:focus-visible) span {
-  outline: 2px solid royalblue;
+  outline: 2px solid var(--color);
   outline-offset: -2px;
 }
 </style>

@@ -4,8 +4,10 @@ import TagInput from "./TagInput.vue";
 import FavoriteInput from "./FavoriteInput.vue";
 import StatusInput from "./StatusInput.vue";
 import RatingInput from "./RatingInput.vue";
-import type { MediaType } from "api-contract";
+import { MediaStatus } from "api-contract";
 import NoteInput from "./NoteInput.vue";
+import type { MediaForm, MediaType } from "api-contract";
+import TypeInput from "./TypeInput.vue";
 // import CategoryInput from "./CategoryInput.vue";
 
 const { data } = defineProps<{
@@ -14,38 +16,25 @@ const { data } = defineProps<{
 
 const emit = defineEmits(["cancel"]);
 
-export type MediaStatus = "completed" | "planning" | "ongoing" | "dropped" | "paused";
-export type MediaCategory = "movie" | "series" | "book" | "comic" | "game";
-
-interface MediaForm {
-  favorite: boolean;
-  status: MediaStatus | undefined;
-  category: MediaCategory | undefined;
-  rating: number | undefined;
-  tags: Array<string>;
-  note: string | undefined;
-}
-
 // todo : add factory function taking props, call when creating ref
 
 // todo :: check dirty if existing in library
 // todo :: add /edit depending on prop probably
 
-const values = () => {
-  // oxlint-disable-next-line no-console
-  console.debug(data);
-};
+// const values = () => {
+//   console.debug(data);
+// };
 
 const form = ref<MediaForm>({
   favorite: false,
-  status: "completed",
-  category: data.type,
+  status: MediaStatus.COMPLETED,
+  type: data.type,
   rating: undefined,
   tags: [],
   note: undefined,
 });
 
-const isRatingDisabled = computed(() => form.value.status === "planning");
+const isRatingDisabled = computed(() => form.value.status === MediaStatus.PLANNING);
 
 function updateMedia() {
   // todo : split add / update
@@ -57,6 +46,7 @@ function updateMedia() {
 
 <template>
   <form @submit.prevent="updateMedia">
+    <TypeInput v-model="form.type" />
     <StatusInput v-model="form.status" />
     <div>
       <RatingInput v-model="form.rating" :disabled="isRatingDisabled" />
