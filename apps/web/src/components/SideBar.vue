@@ -95,7 +95,7 @@ aside {
 }
 
 .content {
-  padding: var(--space-8) 0 var(--space-3);
+  padding: var(--space-5) 0 var(--space-3);
   display: flex;
   flex-flow: column;
 }

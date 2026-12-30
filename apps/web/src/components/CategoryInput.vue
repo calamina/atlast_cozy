@@ -1,25 +1,31 @@
 <script setup lang="ts">
 import type { MediaCategory } from "./MediaForm.vue";
 
-const category = defineModel<MediaCategory>({ default: "movie" });
+const category = defineModel<MediaCategory>({ default: "book" });
 
 const list: Array<MediaCategory> = ["book", "comic", "game", "movie", "series"];
 </script>
 
 <template>
-  <div>
+  <fieldset>
+    <legend>Category</legend>
     <label v-for="el in list" :for="el">
       <span :class="{ active: category === el }"> {{ el }} </span>
       <input type="radio" v-model="category" :value="el" :id="el" :checked="category === el" />
     </label>
-  </div>
+  </fieldset>
 </template>
 
 <style scoped>
-div {
-  display: flex;
-  flex-flow: row wrap;
+fieldset {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(4rem, 1fr));
   gap: var(--space-2);
+}
+
+label {
+  cursor: pointer;
+  flex: 1;
 }
 
 input {
@@ -32,18 +38,27 @@ input {
   width: 1px;
 }
 
+legend {
+  font-variant: small-caps;
+  text-transform: lowercase;
+  font-weight: 600;
+}
+
 span {
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 0 var(--space-5);
+  font-weight: 550;
   height: var(--input-height);
-  border: var(--border);
+  /* border: var(--border); */
   border-radius: var(--space-6);
-  background-color: var(--color-white);
+  background-color: var(--background-color-darker);
+  color: var(--color-soft);
 
   &.active {
     background-color: var(--color-highlight-muted);
+    color: var(--color-highlight-text);
   }
 }
 

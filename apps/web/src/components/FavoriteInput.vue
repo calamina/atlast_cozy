@@ -9,7 +9,7 @@ const favorite = defineModel<boolean>({ default: false });
   <label class="switch">
     <input type="checkbox" v-model="favorite" />
     <IconFavoriteFull class="love" v-if="favorite" />
-    <IconFavorite v-else />
+    <IconFavorite class="loveless" v-else />
   </label>
 </template>
 
@@ -17,13 +17,13 @@ const favorite = defineModel<boolean>({ default: false });
 label {
   width: var(--input-height);
   height: var(--input-height);
-  padding: var(--space-3);
-  border: var(--border);
+  padding: var(--space-2);
   border-radius: 50%;
+  cursor: pointer;
   background-color: var(--background-color-darker);
 
   &:has(input:focus-visible) {
-    outline: 2px solid royalblue;
+    outline: 2px solid var(--color);
     outline-offset: -2px;
   }
 }
@@ -36,6 +36,14 @@ input {
   position: absolute;
   white-space: nowrap;
   width: 1px;
+}
+
+.loveless :deep(path) {
+  color: var(--color-soft);
+}
+
+label:has(.love) {
+  background-color: var(--favorite-background);
 }
 
 .love :deep(path) {

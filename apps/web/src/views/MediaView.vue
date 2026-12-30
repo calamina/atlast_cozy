@@ -1,10 +1,12 @@
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, ref } from "vue";
 import { useQuery } from "@pinia/colada";
 import { useRoute } from "vue-router";
 import { getMedia } from "@/services/wiki.service";
 import type { WikipediaPageSummary } from "api-contract";
 import MediaForm from "@/components/MediaForm.vue";
+import MediaInfo from "../components/MediaInfo.vue";
+// import MediaAdd from "@/components/MediaAdd.vue";
 
 const route = useRoute();
 const routeTitle = computed(() =>
@@ -12,7 +14,10 @@ const routeTitle = computed(() =>
 );
 const title = computed(() => routeTitle.value?.replaceAll("_", " "));
 const hasValidRoute = computed(() => !!title.value);
+const edit = ref(false);
 
+// todo :: check if existing in library
+// if yes flag as lib else flag as new
 const { data, error, isLoading } = useQuery<WikipediaPageSummary>({
   key: () => ["media", title.value ?? ""],
   enabled: hasValidRoute,
@@ -26,20 +31,14 @@ const { data, error, isLoading } = useQuery<WikipediaPageSummary>({
   <p v-else-if="isLoading">Loading media...</p>
   <p v-else-if="error" role="alert">{{ error.message }}</p>
   <article v-else-if="data">
-    <img
-      v-if="data.thumbnailUrl"
-      :src="data.thumbnailUrl"
-      :alt="`Illustration for ${data.title}`"
-    />
-    <div class="info">
-      <h1>{{ data.title }}</h1>
-      <p v-if="data.description" class="description">{{ data.description }}</p>
-      <p class="extract">{{ data.extract }}</p>
-      <a class="wikilink" v-if="data.url" :href="data.url" target="_blank" rel="noopener noreferrer"
-        >Wikipedia</a
-      >
-    </div>
-    <MediaForm :data="null" />
+    <MediaInfo :data="data" />
+    <!-- <Transition mode="out-in"> -->
+    <!-- <MediaAdd v-if="edit" @click="edit = false" /> -->
+    <!-- todo :: flag or computed for edit cancel, edit is wrong for canceling media updates -->
+    <!-- <MediaForm v-else :data="{ type: data.mediaType }" @cancel="edit = true" /> -->
+    <!-- </Transition> -->
+    <!-- todo :: later show compact info if media in collection, else form -->
+    <MediaForm :data="{ type: data.mediaType }" @cancel="edit = false" />
   </article>
 </template>
 
@@ -48,44 +47,29 @@ article {
   display: flex;
   display: grid;
   justify-content: start;
-  gap: var(--space-2);
+  gap: var(--space-8);
+  padding: var(--space-7) 0;
 }
 
-.info {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  margin-bottom: var(--space-6);
+/* .v-enter-active {
+  transition:
+    opacity 100ms ease-out,
+    transform 100ms ease-out;
 }
 
-h1 {
-  padding-top: var(--space-3);
-  padding-bottom: var(--space-1);
-  font-size: 1.6rem;
-  font-weight: 650;
+.v-leave-active {
+  transition:
+    opacity 60ms ease-out,
+    transform 60ms ease-out;
 }
 
-.description {
-  font-style: italic;
-  opacity: 0.6;
+.v-enter-from {
+  opacity: 0.4;
+  transform: translateY(0.1rem);
 }
 
-.extract {
-  line-height: 1.6;
-  padding: var(--space-5) 0;
-  overflow-wrap: break-word;
-  /* text-wrap: balance; */
-}
-
-img {
-  width: auto;
-  max-width: 100%;
-  max-height: 22rem;
-  object-fit: contain;
-  border-radius: var(--space-2);
-}
-
-.wikilink::after {
-  content: "\00A0\2197";
-}
+.v-leave-to {
+  opacity: 0;
+  transform: translateY(-0.2rem);
+} */
 </style>

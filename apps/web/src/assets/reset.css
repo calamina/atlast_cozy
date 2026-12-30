@@ -82,6 +82,18 @@ select {
   font-size: inherit;
 }
 
+/* remove fieldset base styles */
+fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+legend {
+  padding: 0;
+  padding-bottom: var(--space-1);
+}
+
 /* Make sure textareas without a rows attribute are not tiny */
 textarea:not([rows]) {
   min-height: 10em;

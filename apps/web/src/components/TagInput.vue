@@ -2,10 +2,6 @@
 import { onKeyStroke } from "@vueuse/core";
 import { ref, useId } from "vue";
 
-const { label } = defineProps<{
-  label: string;
-}>();
-
 const tags = defineModel<Array<string>>({ default: () => [] });
 const input = ref<HTMLInputElement | null>(null);
 const inputId = useId();
@@ -58,10 +54,10 @@ onKeyStroke(
 </script>
 
 <template>
-  <div class="field">
-    <label :for="inputId"
-      >{{ label }} <span class="info">(<kbd>Enter</kbd> to add)</span></label
-    >
+  <fieldset class="field">
+    <label :for="inputId">
+      <span>Tags </span><span class="info">(<kbd>Enter</kbd> to add)</span>
+    </label>
     <ul class="tags" @focusout="handleFocusOut">
       <li v-for="(tag, index) in tags" :key="`${tag}-${index}`">
         <span>{{ tag }}</span>
@@ -70,16 +66,10 @@ onKeyStroke(
         </button>
       </li>
       <li class="entry">
-        <input
-          :id="inputId"
-          ref="input"
-          type="text"
-          :aria-label="`Add ${label.toLocaleLowerCase()}`"
-          placeholder="Type a tag and press Enter"
-        />
+        <input :id="inputId" ref="input" type="text" />
       </li>
     </ul>
-  </div>
+  </fieldset>
 </template>
 
 <style scoped>
@@ -103,13 +93,14 @@ onKeyStroke(
   margin: 0;
   height: var(--input-height);
   padding: var(--space-2);
-  border: var(--border);
-  background-color: var(--color-white);
+  /* border: var(--border); */
+  /* background-color: var(--color-white); */
+  background-color: var(--background-color-darker);
   border-radius: var(--space-6);
   list-style: none;
 
   &:has(input:focus-within) {
-    outline: 2px solid royalblue;
+    outline: 2px solid var(--color);
     outline-offset: -2px;
   }
 }
@@ -121,7 +112,7 @@ onKeyStroke(
   padding: var(--space-2) var(--space-3);
   border-radius: var(--space-5);
   height: 100%;
-  background-color: var(--background-color-darker);
+  background-color: var(--background-color);
 }
 
 button {
@@ -132,6 +123,12 @@ button {
   cursor: pointer;
 }
 
+label span:not(.info) {
+  font-variant: small-caps;
+  text-transform: lowercase;
+  font-weight: 600;
+}
+
 .entry {
   flex: 1 1 8rem;
   height: 100%;
@@ -140,7 +137,7 @@ button {
 input {
   width: 100%;
   min-width: 8rem;
-  padding: 0 var(--space-2);
+  padding: 0 var(--space-5);
   height: 100%;
   display: flex;
   border: 0;
@@ -150,17 +147,20 @@ input {
   outline: none;
 }
 
+.tags:has(li:not(.entry)) input {
+  padding: 0 var(--space-2);
+}
+
 .info {
   font-size: 0.9rem;
   opacity: 0.6;
-  font-weight: 400;
 }
 
 kbd {
-  border-radius: 0.25rem;
-  border: var(--border);
-  padding: 0 0.25rem 0.05rem;
   font-weight: 600;
-  flex-shrink: 0;
+  /* border-radius: 0.25rem; */
+  /* border: var(--border); */
+  /* padding: 0 0.25rem 0.05rem; */
+  /* flex-shrink: 0; */
 }
 </style>

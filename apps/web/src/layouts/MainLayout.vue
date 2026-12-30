@@ -69,7 +69,10 @@ watch(() => route.fullPath, closeSearch);
 .main-container {
   width: 100%;
   max-width: var(--main-content-container-width);
-  padding: var(--space-8) var(--main-content-side-padding);
+  /* padding: 0 var(--space-5); */
+  /* display: flex;
+  justify-content: center; */
+  /* padding: var(--space-5) 0 var(--space-8); */
 }
 
 main {

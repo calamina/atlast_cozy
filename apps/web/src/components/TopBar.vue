@@ -71,9 +71,8 @@ header {
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  max-width: var(--main-content-container-width);
+  max-width: var(--main-content-width);
   margin: 0;
-  padding: 0 var(--main-content-side-padding);
 }
 
 @media (width < 70rem) {
@@ -97,16 +96,16 @@ header {
 }
 
 button {
-  height: var(--button-height);
+  height: var(--input-height);
   display: flex;
   align-items: center;
   justify-content: center;
-  border: var(--border);
+  border: none;
   border-radius: var(--border-radius);
   cursor: pointer;
 
   &.action {
-    width: var(--button-height);
+    width: var(--input-height);
     flex-shrink: 0;
     border: none;
     background-color: var(--background-color-darker);

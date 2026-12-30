@@ -18,8 +18,10 @@
   --background-color: oklch(95% 0.0001 270);
   --background-color-darker: oklch(90% 0.0001 270);
   --color: oklch(30% 0.0001 270);
+  --color-soft: oklch(70% 0.0001 270);
   --color-highlight: oklch(88% 0.3 290);
   --color-highlight-muted: oklch(84% 0.19 300 / 0.6);
+  --color-highlight-text: oklch(50% 0.10 300);
   --color-white: oklch(98% 0.0001 270);
   /* --color-muted: oklch(40% 0.0001 270); */
 
@@ -35,7 +37,7 @@
   --padding-button: var(--space-3) var(--space-3) var(--space-3x);
 
   /* LAYOUT */
-  --top-bar-height: 5rem;
+  --top-bar-height: 3rem;
   --side-bar-width: 15rem;
   --side-bar-padding: 2rem;
   --side-bar-padding-left: var(--side-bar-padding);
@@ -47,24 +49,30 @@
   --layout-content-column: 1;
 
   /* BUTTONS */
-  --button-height: 2.5rem;
-  --button-padding: 0 var(--space-3);
+  --button-height: 2rem;
+  --button-padding: 0 var(--space-2);
 
   /* INPUTS */
-  --input-height: 2.75rem;
+  --input-height: 2.25rem;
 
   /* FORM */
   --favorite: #dc6389;
-  --score: #b97749cc;
-  --score-text: #a7734e;
-  --score-background: #dc956344;
+  --favorite-background: #dc638944;
+  --rating-color: #b97749cc;
+  --rating-background: #dc956344;
+  --rating-text: #a7734e;
 
   /* STATUS */
-  --status-planning: #dcbc6377;
-  --status-completed: #a4dc6377;
-  --status-ongoing: #63cedc77;
-  --status-paused: #b6cccf77;
-  --status-dropped: #dc848477;
+  --status-planning: oklch(80% 0.16 90 / 0.6);
+  --status-planning-text: oklch(50% 0.1 90);
+  --status-completed: oklch(80% 0.16 130 / 0.6);
+  --status-completed-text: oklch(50% 0.1 130);
+  --status-ongoing: oklch(80% 0.12 200 / 0.6);
+  --status-ongoing-text: oklch(50% 0.1 200);
+  --status-paused: oklch(80% 0.02 200 / 0.6);
+  --status-paused-text: oklch(50% 0.02 200);
+  --status-dropped: oklch(80% 0.12 20 / 0.6);
+  --status-dropped-text: oklch(50% 0.1 20);
 }
 
 @media (width >=70rem) {

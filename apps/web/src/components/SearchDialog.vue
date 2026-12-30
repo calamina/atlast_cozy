@@ -119,7 +119,7 @@ dialog::backdrop {
 }
 
 button {
-  height: var(--button-height);
+  height: var(--input-height);
   border: var(--border);
   display: flex;
   align-items: center;
@@ -130,7 +130,7 @@ button {
 
   &.close {
     padding: 0;
-    width: var(--button-height);
+    width: var(--input-height);
     justify-content: center;
     flex-shrink: 0;
     font-size: 1.2rem;
@@ -140,7 +140,7 @@ button {
 }
 
 label {
-  border: var(--border);
+  border: none;
   padding: 0 0 0 var(--space-5);
   width: 100%;
   display: flex;
@@ -152,7 +152,7 @@ label {
 
 input {
   width: 100%;
-  height: var(--button-height);
+  height: var(--input-height);
   padding: 0 var(--space-3);
   border: none;
   background-color: transparent;

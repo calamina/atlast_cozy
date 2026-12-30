@@ -35,4 +35,11 @@
     font-weight: 500;
     color: var(--color);
   }
+
+  button:focus,
+  input:focus,
+  a:focus {
+    outline: 2px solid var(--color);
+    outline-color: var(--color);
+  }
 }
