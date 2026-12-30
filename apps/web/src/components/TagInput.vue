@@ -56,7 +56,7 @@ onKeyStroke(
 <template>
   <fieldset class="field">
     <label :for="inputId">
-      <span>Tags </span><span class="info">(<kbd>Enter</kbd> to add)</span>
+      <span>Tags </span><span class="info">&#x00B7; <kbd>Enter</kbd> to add</span>
     </label>
     <ul class="tags" @focusout="handleFocusOut">
       <li v-for="(tag, index) in tags" :key="`${tag}-${index}`">

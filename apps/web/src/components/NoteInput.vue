@@ -2,12 +2,13 @@
 const note = defineModel<string>({ default: () => "" });
 
 // todo :: debounce
+const cleanInput = () => (note.value = note.value.trim());
 </script>
 
 <template>
   <fieldset>
     <label for="note">Note</label>
-    <textarea id="note" v-model="note" rows="1" spellcheck="false"></textarea>
+    <textarea id="note" v-model="note" rows="1" spellcheck="false" @blur="cleanInput"></textarea>
   </fieldset>
 </template>
 

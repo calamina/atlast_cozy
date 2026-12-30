@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from "vue";
+import { computed, ref } from "vue";
 import TagInput from "./TagInput.vue";
 import FavoriteInput from "./FavoriteInput.vue";
 import StatusInput from "./StatusInput.vue";
@@ -45,6 +45,8 @@ const form = ref<MediaForm>({
   note: undefined,
 });
 
+const isRatingDisabled = computed(() => form.value.status === "planning");
+
 function updateMedia() {
   // todo : split add / update
   // todo : probably send to parent so we send the wikidata alongside
@@ -57,7 +59,7 @@ function updateMedia() {
   <form @submit.prevent="updateMedia">
     <StatusInput v-model="form.status" />
     <div>
-      <RatingInput v-model="form.rating" />
+      <RatingInput v-model="form.rating" :disabled="isRatingDisabled" />
       <FavoriteInput v-model="form.favorite" />
     </div>
     <TagInput label="Tags" v-model="form.tags" />
@@ -66,7 +68,7 @@ function updateMedia() {
       <!-- on edit, disable / hide save if not dirty -->
       <!-- on edit, show cancel -->
       <!-- <button type="button" @click="$emit('cancel')">Cancel</button> -->
-      <button type="submit">Save to collection</button>
+      <button type="submit">Add to collection</button>
     </div>
   </form>
 </template>

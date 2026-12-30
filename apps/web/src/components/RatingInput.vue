@@ -1,23 +1,36 @@
 <script setup lang="ts">
+import { watch } from "vue";
 import IconRating from "./icons/IconRating.vue";
 
 const rating = defineModel<number | undefined>({ default: undefined });
+const { disabled = false } = defineProps<{ disabled: boolean }>();
 
 const toggleRating = (value: number) => {
   rating.value = rating.value === value ? undefined : value;
 };
+
+watch(
+  () => disabled,
+  () => (rating.value = undefined),
+);
 </script>
 
 <template>
   <fieldset>
-    <legend>Rating<span class="info" v-if="rating"> (click again to unset)</span></legend>
+    <legend>
+      Rating
+      <span class="info" v-if="rating">&#x00B7; Click again to unset</span>
+      <span class="info" v-else-if="disabled">&#x00B7; Disabled when planning</span>
+    </legend>
     <button
       v-for="el in 10"
-      :key="el"
       type="button"
+      :key="el"
+      :disabled
       :aria-label="`Rate ${el} out of 10`"
       :aria-pressed="rating === el"
       :title="rating === el ? 'Clear rating' : undefined"
+      :class="{ disabled: disabled }"
       @click="toggleRating(el)"
     >
       <IconRating
@@ -46,6 +59,7 @@ legend {
 
   span {
     font-variant: normal;
+    text-transform: none;
     font-size: 0.9rem;
     opacity: 0.6;
   }
@@ -63,6 +77,11 @@ button {
   &:focus-visible {
     outline: 2px solid var(--color);
     outline-offset: -2px;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
   }
 }
 
