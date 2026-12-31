@@ -25,8 +25,8 @@ const {
 
     return result.data;
   },
-  onSuccess: () => {
-    router.replace(ROUTES.HOME.path);
+  onSuccess: async () => {
+    await router.replace({ name: ROUTES.HOME.name });
   },
   onError: () => {
     const firstInput = document.querySelector("input");
