@@ -1,6 +1,6 @@
 import { Hono } from "hono";
-import { ApiErrorSchema, SearchResultsSchema } from "api-contract";
-import { searchWikipedia } from "../services/wikipedia.js";
+import { ApiErrorSchema, API_PATHS, MediaSearchResultsSchema } from "api-contract";
+import { searchMedia } from "../services/wikipedia.js";
 
 const SEARCH_ERRORS = {
   INVALID_QUERY: {
@@ -15,7 +15,7 @@ const SEARCH_ERRORS = {
 
 export const searchRoutes = new Hono();
 
-searchRoutes.get("/search", async (c) => {
+searchRoutes.get(API_PATHS.SEARCH, async (c) => {
   const searchTerm = c.req.query("q")?.trim();
 
   if (!searchTerm) {
@@ -23,8 +23,8 @@ searchRoutes.get("/search", async (c) => {
   }
 
   try {
-    const results = await searchWikipedia(searchTerm);
-    const validatedResults = SearchResultsSchema.parse(results);
+    const results = await searchMedia(searchTerm);
+    const validatedResults = MediaSearchResultsSchema.parse(results);
     c.header("Cache-Control", "public, max-age=60, s-maxage=300, stale-while-revalidate=60");
     return c.json(validatedResults);
   } catch (error) {

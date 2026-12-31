@@ -1,14 +1,16 @@
 import { z } from "zod";
 
-export const WikiResultSchema = z.object({
-  title: z.string(),
-  snippet: z.string(),
-  thumbnailUrl: z.url().optional(),
-});
+export const API_PATHS = {
+  ROOT: "/api",
+  AUTH: "/api/auth",
+  SEARCH: "/search",
+  MEDIA: "/media",
+  COLLECTION: "/collection",
+} as const;
 
-export const SearchResultsSchema = z.object({
-  total: z.number().int().nonnegative(),
-  list: z.array(WikiResultSchema),
+export const ApiErrorSchema = z.object({
+  message: z.string(),
+  code: z.string().optional(),
 });
 
 export const MediaType = {
@@ -31,7 +33,7 @@ export const MediaStatus = {
 
 export const MediaStatusSchema = z.enum(MediaStatus);
 
-export const UserDataSchema = z.object({
+export const MediaUserDataSchema = z.object({
   favorite: z.boolean(),
   status: MediaStatusSchema.optional().default(MediaStatus.COMPLETED),
   type: MediaTypeSchema.optional(),
@@ -59,12 +61,7 @@ export const UserDataSchema = z.object({
     }),
 });
 
-export const AddMediaRequestSchema = z.object({
-  wikipediaPageId: z.number().int().positive(),
-  userData: UserDataSchema,
-});
-
-export const WikipediaPageSummarySchema = z.object({
+export const MediaSummarySchema = z.object({
   title: z.string(),
   pageid: z.number().int().positive(),
   url: z.url().optional(),
@@ -74,24 +71,37 @@ export const WikipediaPageSummarySchema = z.object({
   type: MediaTypeSchema.optional(),
 });
 
-export const ApiErrorSchema = z.object({
-  message: z.string(),
-  code: z.string().optional(),
+export const MediaAddRequestSchema = z.object({
+  wikipediaPageId: z.number().int().positive(),
+  userData: MediaUserDataSchema,
 });
 
-export interface MediaForm {
-  favorite: boolean;
-  status: MediaStatus | undefined;
-  type: MediaType | undefined;
-  rating: number | undefined;
-  note: string | undefined;
-  tags: Array<string>;
-}
+export const MediaSearchResultSchema = z.object({
+  title: z.string(),
+  snippet: z.string(),
+  thumbnailUrl: z.url().optional(),
+});
 
-export type WikiResult = z.infer<typeof WikiResultSchema>;
-export type SearchResults = z.infer<typeof SearchResultsSchema>;
-export type WikipediaPageSummary = z.infer<typeof WikipediaPageSummarySchema>;
+export const MediaSearchResultsSchema = z.object({
+  total: z.number().int().nonnegative(),
+  list: z.array(MediaSearchResultSchema),
+});
+
+export const MediaCollectionEntrySchema = MediaSummarySchema.extend({
+  userData: MediaUserDataSchema,
+});
+
+export const MediaCollectionResultsSchema = z.object({
+  total: z.number().int().nonnegative(),
+  list: z.array(MediaCollectionEntrySchema),
+});
+
 export type MediaType = z.infer<typeof MediaTypeSchema>;
 export type MediaStatus = z.infer<typeof MediaStatusSchema>;
-export type ApiError = z.infer<typeof ApiErrorSchema>;
-export type AddMediaRequest = z.infer<typeof AddMediaRequestSchema>;
+export type MediaUserData = z.infer<typeof MediaUserDataSchema>;
+export type MediaSummary = z.infer<typeof MediaSummarySchema>;
+export type MediaAddRequest = z.infer<typeof MediaAddRequestSchema>;
+export type MediaSearchResult = z.infer<typeof MediaSearchResultSchema>;
+export type MediaSearchResults = z.infer<typeof MediaSearchResultsSchema>;
+export type MediaCollectionEntry = z.infer<typeof MediaCollectionEntrySchema>;
+export type MediaCollectionResults = z.infer<typeof MediaCollectionResultsSchema>;

@@ -1,20 +1,42 @@
+<script setup lang="ts">
+import { useQuery } from "@pinia/colada";
+import { getMediaCollection } from "@/services/media.service";
+import { ROUTES } from "@/router";
+
+const { data, error, isLoading } = useQuery({
+  key: () => ["collection"],
+  refetchOnWindowFocus: false,
+  query: ({ signal }) => getMediaCollection({ signal }),
+});
+</script>
+
 <template>
   <article>
-    <img src="../assets/cat.jpg" alt="mimi cat" />
-    <h1>Home :)</h1>
-    <p>
-      Lorem, ipsum dolor sit amet consectetur adipisicing elit. Natus, qui. Nesciunt eos, provident
-      ullam laboriosam nulla voluptate voluptatem, atque odit debitis esse alias ut accusamus velit
-      ipsum illum? Voluptates, ipsa accusamus? Architecto atque doloremque, commodi quam soluta
-      rerum, aliquam, adipisci facere error accusamus dolor. Odit adipisci natus impedit recusandae
-      tempore?
-    </p>
+    <h1>Your collection</h1>
+    <p v-if="isLoading">Loading your collection...</p>
+    <p v-else-if="error" role="alert">{{ error.message }}</p>
+    <p v-else-if="!data?.list.length">Your collection is empty.</p>
+    <ul v-else>
+      <li v-for="entry in data.list" :key="entry.pageid">
+        <router-link
+          :to="{
+            name: ROUTES.MEDIA.name,
+            params: { title: entry.title.replaceAll(' ', '_') },
+          }"
+        >
+          <strong>{{ entry.title }}</strong>
+        </router-link>
+        <span>{{ entry.userData.status }}</span>
+        <span v-if="entry.userData.favorite">Favorite</span>
+        <span v-if="entry.userData.rating">Rating: {{ entry.userData.rating }}/10</span>
+        <span v-if="entry.userData.tags.length">Tags: {{ entry.userData.tags.join(', ') }}</span>
+      </li>
+    </ul>
   </article>
 </template>
 
 <style scoped>
 article {
-  padding: var(--space-7) 0;
   display: flex;
   flex-flow: column;
   justify-content: start;
@@ -30,15 +52,21 @@ h1 {
   font-weight: 650;
 }
 
-img {
-  width: auto;
-  max-width: 100%;
-  max-height: 22rem;
-  object-fit: contain;
-  border-radius: var(--space-2);
-}
-
 p {
   line-height: 1.5;
+}
+
+ul {
+  display: grid;
+  gap: var(--space-4);
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: baseline;
 }
 </style>

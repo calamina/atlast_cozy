@@ -1,8 +1,8 @@
 import { Hono } from "hono";
-import { AddMediaRequestSchema, ApiErrorSchema, WikipediaPageSummarySchema } from "api-contract";
-import { auth } from "../services/auth.js";
+import { MediaAddRequestSchema, ApiErrorSchema, MediaSummarySchema } from "api-contract";
+import { API_PATHS, AUTH_KEY } from "../constants.js";
 import { addMediaToCollection } from "../services/media-collection.js";
-import { getWikipediaPageSummary } from "../services/wikipedia.js";
+import { getMediaSummary } from "../services/wikipedia.js";
 
 const GET_MEDIA_ERRORS = {
   INVALID_TITLE: {
@@ -22,14 +22,6 @@ const GET_MEDIA_ERRORS = {
 export const mediaRoutes = new Hono();
 
 const ADD_MEDIA_ERRORS = {
-  UNAUTHORIZED: {
-    message: "You must be signed in to add media to your collection.",
-    code: "AUTHENTICATION_REQUIRED",
-  },
-  SESSION_UNAVAILABLE: {
-    message: "Authentication is temporarily unavailable.",
-    code: "AUTHENTICATION_UNAVAILABLE",
-  },
   INVALID_JSON: {
     message: "The request body must be valid JSON.",
     code: "INVALID_JSON",
@@ -56,7 +48,7 @@ const ADD_MEDIA_ERRORS = {
   },
 } as const;
 
-mediaRoutes.get("/media", async (c) => {
+mediaRoutes.get(API_PATHS.MEDIA, async (c) => {
   const title = c.req.query("title")?.trim();
 
   if (!title) {
@@ -64,32 +56,20 @@ mediaRoutes.get("/media", async (c) => {
   }
 
   try {
-    const page = await getWikipediaPageSummary(title);
+    const page = await getMediaSummary(title);
 
     if (!page) {
       return c.json(ApiErrorSchema.parse(GET_MEDIA_ERRORS.NOT_FOUND), 404);
     }
 
-    return c.json(WikipediaPageSummarySchema.parse(page));
+    return c.json(MediaSummarySchema.parse(page));
   } catch (error) {
     console.error("Failed to fetch Wikipedia page details.", error);
     return c.json(ApiErrorSchema.parse(GET_MEDIA_ERRORS.UNAVAILABLE), 502);
   }
 });
 
-mediaRoutes.post("/media", async (c) => {
-  let session;
-  try {
-    session = await auth.api.getSession({ headers: c.req.raw.headers });
-  } catch (error) {
-    console.error("Failed to check the session for a media add request.", error);
-    return c.json(ApiErrorSchema.parse(ADD_MEDIA_ERRORS.SESSION_UNAVAILABLE), 503);
-  }
-
-  if (!session) {
-    return c.json(ApiErrorSchema.parse(ADD_MEDIA_ERRORS.UNAUTHORIZED), 401);
-  }
-
+mediaRoutes.post(API_PATHS.MEDIA, async (c) => {
   let body: unknown;
   try {
     body = await c.req.json();
@@ -97,13 +77,16 @@ mediaRoutes.post("/media", async (c) => {
     return c.json(ApiErrorSchema.parse(ADD_MEDIA_ERRORS.INVALID_JSON), 400);
   }
 
-  const parsedRequest = AddMediaRequestSchema.safeParse(body);
+  const parsedRequest = MediaAddRequestSchema.safeParse(body);
   if (!parsedRequest.success) {
     return c.json(ApiErrorSchema.parse(ADD_MEDIA_ERRORS.INVALID_REQUEST), 400);
   }
 
   try {
-    const result = await addMediaToCollection(session.user.id, parsedRequest.data);
+    const result = await addMediaToCollection(
+      c.get(AUTH_KEY).user.id,
+      parsedRequest.data,
+    );
 
     if (result === "already-in-collection") {
       return c.json(ApiErrorSchema.parse(ADD_MEDIA_ERRORS.ALREADY_IN_COLLECTION), 409);

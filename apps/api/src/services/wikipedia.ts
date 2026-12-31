@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { MediaType, SearchResults, WikipediaPageSummary } from "api-contract";
+import type { MediaSearchResults, MediaSummary, MediaType } from "api-contract";
 import { decodeHTML } from "entities";
 
 const MEDIA_TYPE_PATTERNS: ReadonlyArray<{ type: MediaType; pattern: RegExp }> = [
@@ -61,19 +61,19 @@ const MEDIA_SUMMARY_CACHE_TTL_MS = 15 * 60 * 1000;
 const MAX_MEDIA_SUMMARY_CACHE_ENTRIES = 500;
 type MediaSummaryCacheEntry = {
   expiresAt: number;
-  value: WikipediaPageSummary;
+  value: MediaSummary;
   titleKeys: Set<string>;
 };
 const mediaSummaryCache = new Map<number, MediaSummaryCacheEntry>();
 const mediaSummaryTitleIndex = new Map<string, number>();
-const mediaSummaryRequests = new Map<string, Promise<WikipediaPageSummary | null>>();
-const mediaSummaryByPageIdRequests = new Map<number, Promise<WikipediaPageSummary | null>>();
+const mediaSummaryRequests = new Map<string, Promise<MediaSummary | null>>();
+const mediaSummaryByPageIdRequests = new Map<number, Promise<MediaSummary | null>>();
 const SEARCH_CACHE_TTL_MS = 60 * 1000;
 const MAX_SEARCH_CACHE_ENTRIES = 200;
-const searchCache = new Map<string, { expiresAt: number; value: SearchResults }>();
-const searchRequests = new Map<string, Promise<SearchResults>>();
+const searchCache = new Map<string, { expiresAt: number; value: MediaSearchResults }>();
+const searchRequests = new Map<string, Promise<MediaSearchResults>>();
 
-export async function searchWikipedia(searchTerm: string): Promise<SearchResults> {
+export async function searchMedia(searchTerm: string): Promise<MediaSearchResults> {
   const cached = searchCache.get(searchTerm);
   if (cached && cached.expiresAt > Date.now()) {
     searchCache.delete(searchTerm);
@@ -117,7 +117,7 @@ export async function searchWikipedia(searchTerm: string): Promise<SearchResults
   }
 }
 
-async function fetchWikipediaSearch(searchTerm: string): Promise<SearchResults> {
+async function fetchWikipediaSearch(searchTerm: string): Promise<MediaSearchResults> {
   const params = new URLSearchParams({
     action: "query",
     generator: "search",
@@ -185,7 +185,7 @@ function removeMediaSummaryFromCache(pageId: number): void {
   }
 }
 
-function getCachedMediaSummary(pageId: number): WikipediaPageSummary | null {
+function getCachedMediaSummary(pageId: number): MediaSummary | null {
   const entry = mediaSummaryCache.get(pageId);
   if (!entry) {
     return null;
@@ -200,7 +200,7 @@ function getCachedMediaSummary(pageId: number): WikipediaPageSummary | null {
   return entry.value;
 }
 
-function cacheMediaSummary(summary: WikipediaPageSummary, requestedTitle: string): void {
+function cacheMediaSummary(summary: MediaSummary, requestedTitle: string): void {
   removeMediaSummaryFromCache(summary.pageid);
 
   const titleKeys = new Set([requestedTitle, summary.title]);
@@ -228,7 +228,7 @@ function cacheMediaSummary(summary: WikipediaPageSummary, requestedTitle: string
   }
 }
 
-export async function getWikipediaPageSummary(title: string): Promise<WikipediaPageSummary | null> {
+export async function getMediaSummary(title: string): Promise<MediaSummary | null> {
   const cachedPageId = mediaSummaryTitleIndex.get(title);
   if (cachedPageId !== undefined) {
     const cached = getCachedMediaSummary(cachedPageId);
@@ -242,7 +242,7 @@ export async function getWikipediaPageSummary(title: string): Promise<WikipediaP
     return pendingRequest;
   }
 
-  const request = fetchWikipediaPageSummary(title);
+  const request = fetchMediaSummary(title);
   mediaSummaryRequests.set(title, request);
 
   try {
@@ -258,9 +258,9 @@ export async function getWikipediaPageSummary(title: string): Promise<WikipediaP
   }
 }
 
-export async function getWikipediaPageSummaryByPageId(
+export async function getMediaSummaryByPageId(
   pageId: number,
-): Promise<WikipediaPageSummary | null> {
+): Promise<MediaSummary | null> {
   const cached = getCachedMediaSummary(pageId);
   if (cached) {
     return cached;
@@ -271,7 +271,7 @@ export async function getWikipediaPageSummaryByPageId(
     return pendingRequest;
   }
 
-  const request = fetchWikipediaPageSummaryByPageId(pageId);
+  const request = fetchMediaSummaryByPageId(pageId);
   mediaSummaryByPageIdRequests.set(pageId, request);
 
   try {
@@ -284,23 +284,23 @@ export async function getWikipediaPageSummaryByPageId(
   }
 }
 
-async function fetchWikipediaPageSummary(title: string): Promise<WikipediaPageSummary | null> {
+async function fetchMediaSummary(title: string): Promise<MediaSummary | null> {
   const summary = await fetchWikipediaSummary(title);
   if (!summary) {
     return null;
   }
-  return toWikipediaPageSummary(summary);
+  return toMediaSummary(summary);
 }
 
-async function fetchWikipediaPageSummaryByPageId(
+async function fetchMediaSummaryByPageId(
   pageId: number,
-): Promise<WikipediaPageSummary | null> {
+): Promise<MediaSummary | null> {
   const title = await fetchWikipediaPageTitleById(pageId);
   if (!title) {
     return null;
   }
 
-  const summary = await getWikipediaPageSummary(title);
+  const summary = await getMediaSummary(title);
   if (summary && summary.pageid !== pageId) {
     throw new Error("Wikipedia returned a different page ID than requested.");
   }
@@ -341,9 +341,9 @@ async function fetchWikipediaPageTitleById(pageId: number): Promise<string | nul
   return page?.title ?? null;
 }
 
-function toWikipediaPageSummary(
+function toMediaSummary(
   summary: z.infer<typeof WikipediaSummaryResponseSchema>,
-): WikipediaPageSummary {
+): MediaSummary {
   return {
     title: summary.title,
     pageid: summary.pageid,

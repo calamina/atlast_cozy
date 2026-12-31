@@ -2,9 +2,9 @@
 import { computed, ref } from "vue";
 import { useQuery } from "@pinia/colada";
 import { useRoute } from "vue-router";
-import { getMedia } from "@/services/wiki.service";
-import { addMedia } from "@/services/media.service";
-import type { MediaForm as MediaFormValues, WikipediaPageSummary } from "api-contract";
+import { getMediaSummary } from "@/services/wikipedia.service";
+import { addMediaToCollection, getMediaCollectionEntry } from "@/services/media.service";
+import type { MediaCollectionEntry, MediaUserData, MediaSummary } from "api-contract";
 import MediaForm from "@/components/MediaForm.vue";
 import MediaInfo from "../components/MediaInfo.vue";
 // import MediaAdd from "@/components/MediaAdd.vue";
@@ -20,17 +20,24 @@ const isSubmitting = ref(false);
 const isAdded = ref(false);
 const submissionError = ref<string>();
 
-// todo :: check if existing in library
-// if yes flag as lib else flag as new
-const { data, error, isLoading } = useQuery<WikipediaPageSummary>({
+const { data, error, isLoading } = useQuery<{
+  media: MediaSummary;
+  userData?: MediaCollectionEntry["userData"];
+}>({
   key: () => ["media", title.value ?? ""],
   enabled: hasValidRoute,
   refetchOnWindowFocus: false,
-  query: ({ signal }) => getMedia(title.value ?? "", signal),
+  query: async ({ signal }) => {
+    const collectionEntry = await getMediaCollectionEntry(title.value ?? "", signal);
+    if (collectionEntry) {
+      return { media: collectionEntry, userData: collectionEntry.userData };
+    }
+    return { media: await getMediaSummary(title.value ?? "", signal) };
+  },
 });
 
-async function handleSubmit(userData: MediaFormValues) {
-  const media = data.value;
+async function handleSubmit(userData: MediaUserData) {
+  const media = data.value?.media;
   if (!media || isSubmitting.value || isAdded.value) {
     return;
   }
@@ -39,7 +46,7 @@ async function handleSubmit(userData: MediaFormValues) {
   submissionError.value = undefined;
 
   try {
-    await addMedia(media.pageid, userData);
+    await addMediaToCollection(media.pageid, userData);
     isAdded.value = true;
   } catch (error) {
     submissionError.value =
@@ -55,16 +62,23 @@ async function handleSubmit(userData: MediaFormValues) {
   <p v-else-if="isLoading">Loading media...</p>
   <p v-else-if="error" role="alert">{{ error.message }}</p>
   <article v-else-if="data">
-    <MediaInfo :data="data" />
+    <MediaInfo :data="data.media" />
     <!-- <Transition mode="out-in"> -->
     <!-- <MediaAdd v-if="edit" @click="edit = false" /> -->
     <!-- todo :: flag or computed for edit cancel, edit is wrong for canceling media updates -->
     <!-- <MediaForm v-else :data="{ type: data.type }" @cancel="edit = true" /> -->
     <!-- </Transition> -->
     <!-- todo :: later show compact info if media in collection, else form -->
+    <template v-if="data.userData">
+      <p role="status">In your collection · {{ data.userData.status }}</p>
+      <p v-if="data.userData.favorite">Favorite</p>
+      <p v-if="data.userData.rating">Rating: {{ data.userData.rating }}/10</p>
+      <p v-if="data.userData.note">{{ data.userData.note }}</p>
+      <p v-if="data.userData.tags.length">Tags: {{ data.userData.tags.join(", ") }}</p>
+    </template>
     <MediaForm
-      v-if="!isAdded"
-      :data="{ type: data.type }"
+      v-else-if="!isAdded"
+      :data="{ type: data.media.type }"
       :submitting="isSubmitting"
       @submit="handleSubmit"
       @cancel="edit = false"

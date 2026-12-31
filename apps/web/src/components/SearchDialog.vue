@@ -2,8 +2,8 @@
 import { useDebounceFn } from "@vueuse/core";
 import { useQuery } from "@pinia/colada";
 import { computed, onMounted, ref, watch } from "vue";
-import { searchWikipedia } from "@/services/wiki.service";
-import type { SearchResults } from "api-contract";
+import { searchMediaCollectionAndWikipedia } from "@/services/search.service";
+import type { MediaSearchResults } from "api-contract";
 import { ROUTES } from "@/router";
 
 const emit = defineEmits<{
@@ -16,14 +16,14 @@ const searchTrimmed = computed(() => search.value.trim());
 const searchDebounced = ref("");
 const updateDebouncedSearch = useDebounceFn((value: string) => {
   searchDebounced.value = value;
-}, 300);
+}, 400);
 const hasPendingSearch = computed(() => searchTrimmed.value !== searchDebounced.value);
 
-const { data, error, isLoading } = useQuery<SearchResults>({
+const { data, error, isLoading } = useQuery<MediaSearchResults>({
   key: () => ["search", searchDebounced.value],
   enabled: () => !!searchDebounced.value,
   refetchOnWindowFocus: false,
-  query: ({ signal }) => searchWikipedia(searchDebounced.value, signal),
+  query: ({ signal }) => searchMediaCollectionAndWikipedia(searchDebounced.value, signal),
 });
 
 watch(searchTrimmed, updateDebouncedSearch);

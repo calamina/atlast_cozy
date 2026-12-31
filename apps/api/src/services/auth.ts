@@ -31,8 +31,3 @@ export const auth = betterAuth({
       console.info(`Verification link for ${user.email}: ${url}`),
   },
 });
-
-export type AuthType = {
-  user: typeof auth.$Infer.Session.user | null;
-  session: typeof auth.$Infer.Session.session | null;
-};

@@ -6,7 +6,7 @@ import StatusInput from "./StatusInput.vue";
 import RatingInput from "./RatingInput.vue";
 import { MediaStatus } from "api-contract";
 import NoteInput from "./NoteInput.vue";
-import type { MediaForm, MediaType } from "api-contract";
+import type { MediaType, MediaUserData } from "api-contract";
 import TypeInput from "./TypeInput.vue";
 // import CategoryInput from "./CategoryInput.vue";
 
@@ -16,7 +16,7 @@ const { data, submitting = false } = defineProps<{
 }>();
 
 const emit = defineEmits<{
-  (event: "submit", values: MediaForm): void;
+  (event: "submit", data: MediaUserData): void;
   (event: "cancel"): void;
 }>();
 
@@ -29,7 +29,7 @@ const emit = defineEmits<{
 //   console.debug(data);
 // };
 
-const form = ref<MediaForm>({
+const form = ref<MediaUserData>({
   favorite: false,
   status: MediaStatus.COMPLETED,
   type: data.type,
