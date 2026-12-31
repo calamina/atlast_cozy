@@ -3,7 +3,8 @@ import { computed, ref } from "vue";
 import { useQuery } from "@pinia/colada";
 import { useRoute } from "vue-router";
 import { getMedia } from "@/services/wiki.service";
-import type { WikipediaPageSummary } from "api-contract";
+import { addMedia } from "@/services/media.service";
+import type { MediaForm as MediaFormValues, WikipediaPageSummary } from "api-contract";
 import MediaForm from "@/components/MediaForm.vue";
 import MediaInfo from "../components/MediaInfo.vue";
 // import MediaAdd from "@/components/MediaAdd.vue";
@@ -15,6 +16,9 @@ const routeTitle = computed(() =>
 const title = computed(() => routeTitle.value?.replaceAll("_", " "));
 const hasValidRoute = computed(() => !!title.value);
 const edit = ref(false);
+const isSubmitting = ref(false);
+const isAdded = ref(false);
+const submissionError = ref<string>();
 
 // todo :: check if existing in library
 // if yes flag as lib else flag as new
@@ -24,6 +28,26 @@ const { data, error, isLoading } = useQuery<WikipediaPageSummary>({
   refetchOnWindowFocus: false,
   query: ({ signal }) => getMedia(title.value ?? "", signal),
 });
+
+async function handleSubmit(userData: MediaFormValues) {
+  const media = data.value;
+  if (!media || isSubmitting.value || isAdded.value) {
+    return;
+  }
+
+  isSubmitting.value = true;
+  submissionError.value = undefined;
+
+  try {
+    await addMedia(media.pageid, userData);
+    isAdded.value = true;
+  } catch (error) {
+    submissionError.value =
+      error instanceof Error ? error.message : "Failed to add media to your collection.";
+  } finally {
+    isSubmitting.value = false;
+  }
+}
 </script>
 
 <template>
@@ -38,7 +62,16 @@ const { data, error, isLoading } = useQuery<WikipediaPageSummary>({
     <!-- <MediaForm v-else :data="{ type: data.type }" @cancel="edit = true" /> -->
     <!-- </Transition> -->
     <!-- todo :: later show compact info if media in collection, else form -->
-    <MediaForm :data="{ type: data.type }" @cancel="edit = false" />
+    <MediaForm
+      v-if="!isAdded"
+      :data="{ type: data.type }"
+      :submitting="isSubmitting"
+      @submit="handleSubmit"
+      @cancel="edit = false"
+    />
+    <!-- Handle error && Added -->
+    <p v-else role="status">Added to your collection.</p>
+    <p v-if="submissionError" role="alert">{{ submissionError }}</p>
   </article>
 </template>
 

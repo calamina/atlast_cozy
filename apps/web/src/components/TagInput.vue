@@ -2,9 +2,12 @@
 import { onKeyStroke } from "@vueuse/core";
 import { ref, useId } from "vue";
 
+const MAX_TAGS = 10;
+const MAX_TAG_LENGTH = 20;
 const tags = defineModel<Array<string>>({ default: () => [] });
 const input = ref<HTMLInputElement | null>(null);
 const inputId = useId();
+const tagError = ref("");
 
 function addTag() {
   const tag = input.value?.value.trim();
@@ -12,12 +15,19 @@ function addTag() {
     return;
   }
 
-  if (
-    !tags.value.some((existingTag) => existingTag.toLocaleLowerCase() === tag.toLocaleLowerCase())
-  ) {
+  const alreadyExists = tags.value.some(
+    (existingTag) => existingTag.toLowerCase() === tag.toLowerCase(),
+  );
+  if (!alreadyExists && tags.value.length >= MAX_TAGS) {
+    tagError.value = `You can add at most ${MAX_TAGS} tags.`;
+    return;
+  }
+
+  if (!alreadyExists) {
     tags.value = [...tags.value, tag];
   }
 
+  tagError.value = "";
   if (input.value) {
     input.value.value = "";
   }
@@ -25,6 +35,7 @@ function addTag() {
 
 function removeTag(index: number) {
   tags.value = tags.value.filter((_, tagIndex) => tagIndex !== index);
+  tagError.value = "";
 }
 
 function handleFocusOut(event: FocusEvent) {
@@ -56,7 +67,10 @@ onKeyStroke(
 <template>
   <fieldset class="field">
     <label :for="inputId">
-      <span>Tags </span><span class="info">&#x00B7; <kbd>Enter</kbd> to add</span>
+      <span>Tags </span>
+      <span class="info">
+        &#x00B7; <kbd>Enter</kbd> to add · {{ MAX_TAGS }} tags max, {{ MAX_TAG_LENGTH }} chars each
+      </span>
     </label>
     <ul class="tags" @focusout="handleFocusOut">
       <li v-for="(tag, index) in tags" :key="`${tag}-${index}`">
@@ -66,9 +80,16 @@ onKeyStroke(
         </button>
       </li>
       <li class="entry">
-        <input :id="inputId" ref="input" type="text" />
+        <input
+          :id="inputId"
+          ref="input"
+          type="text"
+          :maxlength="MAX_TAG_LENGTH"
+          @input="tagError = ''"
+        />
       </li>
     </ul>
+    <p v-if="tagError" role="alert">{{ tagError }}</p>
   </fieldset>
 </template>
 

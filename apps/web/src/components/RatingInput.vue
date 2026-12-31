@@ -19,8 +19,8 @@ watch(
   <fieldset>
     <legend>
       Rating
-      <span class="info" v-if="rating">&#x00B7; Click again to unset</span>
-      <span class="info" v-else-if="disabled">&#x00B7; Disabled when planning</span>
+      <span v-if="rating">&#x00B7; Click again to unset</span>
+      <span v-else-if="disabled">&#x00B7; Disabled when planning</span>
     </legend>
     <button
       v-for="el in 10"

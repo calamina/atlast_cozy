@@ -10,11 +10,15 @@ import type { MediaForm, MediaType } from "api-contract";
 import TypeInput from "./TypeInput.vue";
 // import CategoryInput from "./CategoryInput.vue";
 
-const { data } = defineProps<{
+const { data, submitting = false } = defineProps<{
   data: { type: MediaType | undefined };
+  submitting?: boolean;
 }>();
 
-const emit = defineEmits(["cancel"]);
+const emit = defineEmits<{
+  (event: "submit", values: MediaForm): void;
+  (event: "cancel"): void;
+}>();
 
 // todo : add factory function taking props, call when creating ref
 
@@ -36,16 +40,16 @@ const form = ref<MediaForm>({
 
 const isRatingDisabled = computed(() => form.value.status === MediaStatus.PLANNING);
 
-function updateMedia() {
-  // todo : split add / update
-  // todo : probably send to parent so we send the wikidata alongside
-  // oxlint-disable-next-line no-console
-  console.debug("updated!");
+function submitMedia() {
+  emit("submit", {
+    ...form.value,
+    tags: [...form.value.tags],
+  });
 }
 </script>
 
 <template>
-  <form @submit.prevent="updateMedia">
+  <form @submit.prevent="submitMedia">
     <TypeInput v-model="form.type" />
     <StatusInput v-model="form.status" />
     <div>
@@ -58,7 +62,9 @@ function updateMedia() {
       <!-- on edit, disable / hide save if not dirty -->
       <!-- on edit, show cancel -->
       <!-- <button type="button" @click="$emit('cancel')">Cancel</button> -->
-      <button type="submit">Add to collection</button>
+      <button type="submit" :disabled="submitting">
+        {{ submitting ? "Adding..." : "Add to collection" }}
+      </button>
     </div>
   </form>
 </template>
@@ -96,6 +102,11 @@ button {
     background-color: var(--color-highlight-muted);
     color: var(--color-highlight-text);
     flex: 1;
+
+    &:disabled {
+      cursor: wait;
+      opacity: 0.5;
+    }
   }
   &[type="button"] {
     background-color: var(--background-color-darker);

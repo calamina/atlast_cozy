@@ -8,6 +8,7 @@ Small media collection app with wikipedia fetching
 - Add split search (collection/wikipedia)
 - On media page check collection then wikipedia if not set
 - better header (test background bar like windows/linux taskbar !)
+- handle errors (note and tag lengths!)
 
 ## FEATURES
 
